@@ -1,0 +1,71 @@
+{
+  "scenario": "prio_inversion",
+  "mode": "buggy",
+  "run": 1,
+  "pid": 643091,
+  "thread_ids": {
+    "high": 2,
+    "mid": 3,
+    "low": 4
+  },
+  "trace_cycles_per_second": 2611141558,
+  "application": {
+    "pid": 643091,
+    "mutex": "0x5e74567028",
+    "high_wait_us": 77088
+  },
+  "measured_from_trace": {
+    "high_mutex_blocked_us": 76910.796,
+    "mid_dispatched_before_high_unblocked": true
+  },
+  "evidence": {
+    "high_lock_call": {
+      "line": 12476,
+      "timestamp": "0x1026f9f7b2",
+      "event": "SYNC_MUTEX_LOCK/80",
+      "data": " sync_p:0x0000005e74567028 count:-1879048192 owner:1343422468"
+    },
+    "high_mutex_blocked": {
+      "line": 12480,
+      "timestamp": "0x1026fb3b70",
+      "event": "THMUTEX",
+      "data": "pid:643091 tid:2 priority:30 policy:1"
+    },
+    "low_running_after_high_blocks": {
+      "line": 12481,
+      "timestamp": "0x1026fb4566",
+      "event": "THRUNNING",
+      "data": "pid:643091 tid:4 priority:10 policy:1"
+    },
+    "mid_first_running_after_high_blocks": {
+      "line": 12489,
+      "timestamp": "0x1026fbf472",
+      "event": "THRUNNING",
+      "data": "pid:643091 tid:3 priority:20 policy:1"
+    },
+    "low_unlock_call": {
+      "line": 18827,
+      "timestamp": "0x1032f2b608",
+      "event": "SYNC_MUTEX_UNLOCK/81",
+      "data": " sync_p:0x0000005e74567028 count:-1879048192 owner:-804061180"
+    },
+    "high_ready": {
+      "line": 18831,
+      "timestamp": "0x1032f39400",
+      "event": "THREADY",
+      "data": "pid:643091 tid:2 priority:30 policy:1"
+    },
+    "high_running": {
+      "line": 18834,
+      "timestamp": "0x1032f46fac",
+      "event": "THRUNNING",
+      "data": "pid:643091 tid:2 priority:30 policy:1"
+    },
+    "low_ready_before_mid_runs": {
+      "line": 12488,
+      "timestamp": "0x1026fbecda",
+      "event": "THREADY",
+      "data": "pid:643091 tid:4 priority:10 policy:1"
+    }
+  }
+}

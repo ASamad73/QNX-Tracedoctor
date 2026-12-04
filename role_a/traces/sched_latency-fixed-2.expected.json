@@ -1,0 +1,29 @@
+{
+  "scenario": "sched_latency",
+  "mode": "fixed",
+  "run": 2,
+  "pid": 995347,
+  "thread_ids": {
+    "periodic": 2,
+    "spinner": 3
+  },
+  "trace_cycles_per_second": 2611002670,
+  "application": {
+    "pid": 995347,
+    "releases": 6,
+    "deadline_us": 10000,
+    "missed": 2,
+    "worst_response_us": 46198
+  },
+  "measured_from_trace": {
+    "first_release_ready_to_running_us": 12.252,
+    "spinner_dispatched_while_periodic_ready": false
+  },
+  "later_wakeup": {
+    "sleep_line": 18072,
+    "ready_line": 18082,
+    "running_line": 18195,
+    "sleep_to_ready_us": 57136.739,
+    "ready_to_running_us": 1759.608
+  }
+}

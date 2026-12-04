@@ -1,0 +1,42 @@
+{
+  "scenario": "sched_latency",
+  "mode": "fixed",
+  "run": 1,
+  "pid": 905235,
+  "thread_ids": {
+    "periodic": 2,
+    "spinner": 3
+  },
+  "trace_cycles_per_second": 2611002670,
+  "application": {
+    "pid": 905235,
+    "releases": 6,
+    "deadline_us": 10000,
+    "missed": 0,
+    "worst_response_us": 2154
+  },
+  "measured_from_trace": {
+    "first_release_ready_to_running_us": 31.579,
+    "spinner_dispatched_while_periodic_ready": false
+  },
+  "evidence": {
+    "periodic_sleep": {
+      "line": 12165,
+      "timestamp": "0x19b0f8d695",
+      "event": "THNANOSLEEP",
+      "data": "pid:905235 tid:2 priority:20 policy:1"
+    },
+    "periodic_ready": {
+      "line": 13067,
+      "timestamp": "0x19c537ef67",
+      "event": "THREADY",
+      "data": "pid:905235 tid:2 priority:20 policy:1"
+    },
+    "periodic_running": {
+      "line": 13069,
+      "timestamp": "0x19c539317b",
+      "event": "THRUNNING",
+      "data": "pid:905235 tid:2 priority:20 policy:1"
+    }
+  }
+}

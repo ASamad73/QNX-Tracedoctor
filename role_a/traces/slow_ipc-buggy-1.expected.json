@@ -1,0 +1,62 @@
+{
+  "scenario": "slow_ipc",
+  "mode": "buggy",
+  "run": 1,
+  "pid": 708627,
+  "thread_ids": {
+    "client": 1,
+    "server": 2
+  },
+  "trace_cycles_per_second": 2609275506,
+  "application": {
+    "pid": 708627,
+    "request": 42,
+    "ack": 42,
+    "completed": 42,
+    "completions": 1,
+    "ack_us": 51879,
+    "completion_us": 50901
+  },
+  "measured_from_trace": {
+    "client_reply_blocked_us": 50936.036,
+    "client_send_state_observed": false
+  },
+  "evidence": {
+    "server_waiting_to_receive": {
+      "line": 12026,
+      "timestamp": "0x107502e39c",
+      "event": "THRECEIVE",
+      "data": "pid:708627 tid:2 priority:25 policy:1"
+    },
+    "job_send_call": {
+      "line": 12042,
+      "timestamp": "0x10750ce25c",
+      "event": "MSG_SENDV/11",
+      "data": " coid:0x40000001 sparts:1 rparts:1 msg[0]:\"*\" (0x0000002a 0x00000000 0x00000000)"
+    },
+    "client_reply_blocked": {
+      "line": 12048,
+      "timestamp": "0x10750d2734",
+      "event": "THREPLY",
+      "data": "pid:708627 tid:1 priority:20 policy:1"
+    },
+    "server_received": {
+      "line": 12050,
+      "timestamp": "0x10750d433a",
+      "event": "REC_MESSAGE",
+      "data": "rcvid:0x00000001 pid:708627"
+    },
+    "server_reply_call": {
+      "line": 16339,
+      "timestamp": "0x107cf699b2",
+      "event": "MSG_REPLYV/15",
+      "data": " rcvid:0x00000001 sparts:1 status:0x0000000000000000 smsg[0]:\"*\" (0x0000002a 0x00000000 0x00000000)"
+    },
+    "client_ready": {
+      "line": 16345,
+      "timestamp": "0x107cf923da",
+      "event": "THREADY",
+      "data": "pid:708627 tid:1 priority:20 policy:1"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+/workload/sched_latency
+/workload/prio_inversion
+/workload/slow_ipc
+/traces/*-run.*/

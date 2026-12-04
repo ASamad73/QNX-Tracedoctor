@@ -1,0 +1,407 @@
+[
+  {
+    "scenario": "prio_inversion",
+    "mode": "buggy",
+    "run": 1,
+    "pid": 643091,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 643091,
+      "mutex": "0x5e74567028",
+      "high_wait_us": 77088
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 76910.796,
+      "mid_dispatched_before_high_unblocked": true
+    }
+  },
+  {
+    "scenario": "prio_inversion",
+    "mode": "buggy",
+    "run": 2,
+    "pid": 733203,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 733203,
+      "mutex": "0x4fb5dde028",
+      "high_wait_us": 89093
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 76659.82,
+      "mid_dispatched_before_high_unblocked": true
+    }
+  },
+  {
+    "scenario": "prio_inversion",
+    "mode": "buggy",
+    "run": 3,
+    "pid": 823315,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 823315,
+      "mutex": "0x467aa90028",
+      "high_wait_us": 77427
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 77245.645,
+      "mid_dispatched_before_high_unblocked": true
+    }
+  },
+  {
+    "scenario": "prio_inversion",
+    "mode": "fixed",
+    "run": 1,
+    "pid": 913427,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 913427,
+      "mutex": "0x163ce78028",
+      "high_wait_us": 15364
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 15122.479,
+      "mid_dispatched_before_high_unblocked": false
+    }
+  },
+  {
+    "scenario": "prio_inversion",
+    "mode": "fixed",
+    "run": 2,
+    "pid": 1003539,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 1003539,
+      "mutex": "0x5ff3c04028",
+      "high_wait_us": 15343
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 15206.877,
+      "mid_dispatched_before_high_unblocked": false
+    }
+  },
+  {
+    "scenario": "prio_inversion",
+    "mode": "fixed",
+    "run": 3,
+    "pid": 1093651,
+    "thread_ids": {
+      "high": 2,
+      "mid": 3,
+      "low": 4
+    },
+    "trace_cycles_per_second": 2611141558,
+    "application": {
+      "pid": 1093651,
+      "mutex": "0x168bf30028",
+      "high_wait_us": 15292
+    },
+    "measured_from_trace": {
+      "high_mutex_blocked_us": 15143.833,
+      "mid_dispatched_before_high_unblocked": false
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "buggy",
+    "run": 1,
+    "pid": 634899,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 634899,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 2,
+      "worst_response_us": 46813
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 44998.933,
+      "spinner_dispatched_while_periodic_ready": true
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "buggy",
+    "run": 2,
+    "pid": 725011,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 725011,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 4,
+      "worst_response_us": 44926
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 42807.706,
+      "spinner_dispatched_while_periodic_ready": true
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "buggy",
+    "run": 3,
+    "pid": 815123,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 815123,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 2,
+      "worst_response_us": 43957
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 42071.182,
+      "spinner_dispatched_while_periodic_ready": true
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "fixed",
+    "run": 1,
+    "pid": 905235,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 905235,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 0,
+      "worst_response_us": 2154
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 31.579,
+      "spinner_dispatched_while_periodic_ready": false
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "fixed",
+    "run": 2,
+    "pid": 995347,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 995347,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 2,
+      "worst_response_us": 46198
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 12.252,
+      "spinner_dispatched_while_periodic_ready": false
+    }
+  },
+  {
+    "scenario": "sched_latency",
+    "mode": "fixed",
+    "run": 3,
+    "pid": 1085459,
+    "thread_ids": {
+      "periodic": 2,
+      "spinner": 3
+    },
+    "trace_cycles_per_second": 2611002670,
+    "application": {
+      "pid": 1085459,
+      "releases": 6,
+      "deadline_us": 10000,
+      "missed": 0,
+      "worst_response_us": 2227
+    },
+    "measured_from_trace": {
+      "first_release_ready_to_running_us": 44.046,
+      "spinner_dispatched_while_periodic_ready": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "buggy",
+    "run": 1,
+    "pid": 708627,
+    "thread_ids": {
+      "client": 1,
+      "server": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 708627,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 51879,
+      "completion_us": 50901
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 50936.036,
+      "client_send_state_observed": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "buggy",
+    "run": 2,
+    "pid": 798739,
+    "thread_ids": {
+      "client": 1,
+      "server": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 798739,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 51433,
+      "completion_us": 50427
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 50420.627,
+      "client_send_state_observed": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "buggy",
+    "run": 3,
+    "pid": 888851,
+    "thread_ids": {
+      "client": 1,
+      "server": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 888851,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 60509,
+      "completion_us": 57570
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 57549.869,
+      "client_send_state_observed": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "fixed",
+    "run": 1,
+    "pid": 978963,
+    "thread_ids": {
+      "client": 1,
+      "server": 3,
+      "worker": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 978963,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 1132,
+      "completion_us": 51690
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 144.741,
+      "client_send_state_observed": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "fixed",
+    "run": 2,
+    "pid": 1069075,
+    "thread_ids": {
+      "client": 1,
+      "server": 3,
+      "worker": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 1069075,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 736,
+      "completion_us": 51261
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 62.036,
+      "client_send_state_observed": false
+    }
+  },
+  {
+    "scenario": "slow_ipc",
+    "mode": "fixed",
+    "run": 3,
+    "pid": 1159187,
+    "thread_ids": {
+      "client": 1,
+      "server": 3,
+      "worker": 2
+    },
+    "trace_cycles_per_second": 2609275506,
+    "application": {
+      "pid": 1159187,
+      "request": 42,
+      "ack": 42,
+      "completed": 42,
+      "completions": 1,
+      "ack_us": 709,
+      "completion_us": 52044
+    },
+    "measured_from_trace": {
+      "client_reply_blocked_us": 57.219,
+      "client_send_state_observed": false
+    }
+  }
+]
