@@ -1,0 +1,30 @@
+{
+  "threads": {
+    "high": {
+      "pid": 100,
+      "tid": 1,
+      "priority": 30
+    },
+    "medium": {
+      "pid": 100,
+      "tid": 2,
+      "priority": 20
+    },
+    "low": {
+      "pid": 100,
+      "tid": 3,
+      "priority": 10
+    }
+  },
+  "mutexes": {
+    "shared_mutex": {
+      "owner": {
+        "pid": 100,
+        "tid": 3
+      }
+    }
+  },
+  "detector_thresholds": {
+    "priority_inversion_us": 100
+  }
+}

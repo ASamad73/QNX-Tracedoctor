@@ -1,0 +1,12 @@
+{
+    "threads": {
+        "high": {"pid": 643091, "tid": 2, "priority": 30},
+        "medium": {"pid": 643091, "tid": 3, "priority": 20},
+        "low": {"pid": 643091, "tid": 4, "priority": 10}
+    },
+    "mutexes": {
+        "prio_mutex": {
+            "owner": {"pid": 643091, "tid": 4}
+        }
+    }
+}

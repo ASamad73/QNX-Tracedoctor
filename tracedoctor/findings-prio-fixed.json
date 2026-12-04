@@ -1,0 +1,3725 @@
+{
+    "total_findings": 120,
+    "findings": [
+        {
+            "id": "scheduling-1-1-107962940533",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 118414.40 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41347027.01284953,
+            "end_timestamp": 41465441.416715406,
+            "duration_us": 118414.40386587381,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41347027.01284953,
+                    "raw": "t:0x192317bc75 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41465441.416715406,
+                    "raw": "t:0x193585b458 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108053017546",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 77053.87 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41381524.19004163,
+            "end_timestamp": 41458578.06380944,
+            "duration_us": 77053.87376780808,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41381524.19004163,
+                    "raw": "t:0x19287633ca CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41458578.06380944,
+                    "raw": "t:0x1934743fb6 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-4-108093464896",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 4 in process 913427 remained ready for 61405.95 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 4,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41397014.48388498,
+            "end_timestamp": 41458420.4354347,
+            "duration_us": 61405.951549716294,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41397014.48388498,
+                    "raw": "t:0x192adf6140 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41458420.4354347,
+                    "raw": "t:0x19346df7f0 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108095589484",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 60813.73 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41397828.14639726,
+            "end_timestamp": 41458641.87957595,
+            "duration_us": 60813.733178690076,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41397828.14639726,
+                    "raw": "t:0x192affcc6c CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41458641.87957595,
+                    "raw": "t:0x193476ca9e CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-108100559094",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 59012.80 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41399731.379098214,
+            "end_timestamp": 41458744.18042563,
+            "duration_us": 59012.80132741481,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41399731.379098214,
+                    "raw": "t:0x192b4ba0f6 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41458744.18042563,
+                    "raw": "t:0x19347ade10 CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-110143627081",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 18491.61 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42182173.82490911,
+            "end_timestamp": 42200665.43171307,
+            "duration_us": 18491.606803953648,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42182173.82490911,
+                    "raw": "t:0x19a5125f49 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42200665.43171307,
+                    "raw": "t:0x19a7f32174 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-3-108054002096",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 913427 remained ready for 15948.18 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41381901.24734708,
+            "end_timestamp": 41397849.42368107,
+            "duration_us": 15948.176333993673,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41381901.24734708,
+                    "raw": "t:0x19288539b0 CPU:00 THREAD          :THREADY            pid:913427 tid:3 priority:20 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41397849.42368107,
+                    "raw": "t:0x192b00a572 CPU:00 THREAD          :THRUNNING          pid:913427 tid:3 priority:20 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107482146870",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 15437.60 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41162895.41664137,
+            "end_timestamp": 41178333.01322685,
+            "duration_us": 15437.596585482359,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41162895.41664137,
+                    "raw": "t:0x19066f6836 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41178333.01322685,
+                    "raw": "t:0x1908d67c2c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-110167176429",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 8998.07 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42191192.61897942,
+            "end_timestamp": 42200190.6906956,
+            "duration_us": 8998.071716181934,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42191192.61897942,
+                    "raw": "t:0x19a679b4ed CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42200190.6906956,
+                    "raw": "t:0x19a7e03734 CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-107499751848",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 8157.09 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41169637.67002325,
+            "end_timestamp": 41177794.75746064,
+            "duration_us": 8157.087437391281,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41169637.67002325,
+                    "raw": "t:0x19077c09a8 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41177794.75746064,
+                    "raw": "t:0x1908c10a16 CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107314978252",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 6140.86 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41098874.13924726,
+            "end_timestamp": 41105015.00279059,
+            "duration_us": 6140.863543331623,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41098874.13924726,
+                    "raw": "t:0x18fc789dcc CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41105015.00279059,
+                    "raw": "t:0x18fd6d4934 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109930585558",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 4274.09 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42100584.40577277,
+            "end_timestamp": 42104858.49882827,
+            "duration_us": 4274.09305550158,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42100584.40577277,
+                    "raw": "t:0x19985f9dd6 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42104858.49882827,
+                    "raw": "t:0x199909e89c CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108937563790",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 3796.28 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41720282.63126437,
+            "end_timestamp": 41724078.91606159,
+            "duration_us": 3796.2847972139716,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41720282.63126437,
+                    "raw": "t:0x195d2f4e8e CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41724078.91606159,
+                    "raw": "t:0x195dc68fcb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-110111992848",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 3566.00 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42170058.728007115,
+            "end_timestamp": 42173624.72808531,
+            "duration_us": 3566.0000781938434,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42170058.728007115,
+                    "raw": "t:0x19a32fac10 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42173624.72808531,
+                    "raw": "t:0x19a3bdc073 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108806240710",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 2990.09 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41669989.27217871,
+            "end_timestamp": 41672979.366674386,
+            "duration_us": 2990.094495676458,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41669989.27217871,
+                    "raw": "t:0x19555b79c6 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41672979.366674386,
+                    "raw": "t:0x1955d29c0e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-9-109931308630",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 9 in process 1 remained ready for 2837.26 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 9,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42100861.32373525,
+            "end_timestamp": 42103698.586991735,
+            "duration_us": 2837.26325648278,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42100861.32373525,
+                    "raw": "t:0x19986aa656 CPU:00 THREAD          :THREADY            pid:1 tid:9 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42103698.586991735,
+                    "raw": "t:0x1998dbb1c6 CPU:00 THREAD          :THRUNNING          pid:1 tid:9 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109945545192",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 2722.29 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42106313.56049981,
+            "end_timestamp": 42109035.852586284,
+            "duration_us": 2722.2920864745975,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42106313.56049981,
+                    "raw": "t:0x199943e1e8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42109035.852586284,
+                    "raw": "t:0x1999b058aa CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109082060039",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 2548.06 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41775620.97496975,
+            "end_timestamp": 41778169.03827931,
+            "duration_us": 2548.063309557736,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41775620.97496975,
+                    "raw": "t:0x1965cc2507 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41778169.03827931,
+                    "raw": "t:0x196631aab1 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106569916570",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 2525.15 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40813534.6946211,
+            "end_timestamp": 40816059.84611271,
+            "duration_us": 2525.151491612196,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40813534.6946211,
+                    "raw": "t:0x18d00fe09a CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40816059.84611271,
+                    "raw": "t:0x18d0747c92 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-49157-1-107971943231",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 49157 remained ready for 2371.50 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 49157,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41350474.814433634,
+            "end_timestamp": 41352846.31512115,
+            "duration_us": 2371.5006875172257,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41350474.814433634,
+                    "raw": "t:0x1923a11b3f CPU:00 THREAD          :THREADY            pid:49157 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41352846.31512115,
+                    "raw": "t:0x1923ff9803 CPU:00 THREAD          :THRUNNING          pid:49157 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105998553594",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 2216.68 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40594717.38299376,
+            "end_timestamp": 40596934.064039744,
+            "duration_us": 2216.681045986712,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40594717.38299376,
+                    "raw": "t:0x18ae0191fa CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40596934.064039744,
+                    "raw": "t:0x18ae59e39e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109455294251",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1678.81 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41918560.070269465,
+            "end_timestamp": 41920238.882736206,
+            "duration_us": 1678.8124667406082,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41918560.070269465,
+                    "raw": "t:0x197c0b3f2b CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41920238.882736206,
+                    "raw": "t:0x197c4e22ac CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106250440902",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1677.99 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40691183.73780638,
+            "end_timestamp": 40692861.72802739,
+            "duration_us": 1677.9902210086584,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40691183.73780638,
+                    "raw": "t:0x18bd0510c6 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40692861.72802739,
+                    "raw": "t:0x18bd47ebe4 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109645577532",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1648.23 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41991433.66856865,
+            "end_timestamp": 41993081.89556225,
+            "duration_us": 1648.226993598044,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41991433.66856865,
+                    "raw": "t:0x198762bd3c CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41993081.89556225,
+                    "raw": "t:0x1987a468c6 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-107974735657",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 1576.04 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41351544.24170825,
+            "end_timestamp": 41353120.27805426,
+            "duration_us": 1576.0363460108638,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41351544.24170825,
+                    "raw": "t:0x1923cbb729 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41353120.27805426,
+                    "raw": "t:0x19240a825f CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107270934268",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1555.83 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41082006.42716744,
+            "end_timestamp": 41083562.26085541,
+            "duration_us": 1555.833687968552,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41082006.42716744,
+                    "raw": "t:0x18f9d88efc CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41083562.26085541,
+                    "raw": "t:0x18fa168c22 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-8-110170738207",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 8 in process 274450 remained ready for 1525.17 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 8,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42192556.68826516,
+            "end_timestamp": 42194081.85950216,
+            "duration_us": 1525.171236999333,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42192556.68826516,
+                    "raw": "t:0x19a6b00e1f CPU:00 THREAD          :THREADY            pid:274450 tid:8 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42194081.85950216,
+                    "raw": "t:0x19a6ecd285 CPU:00 THREAD          :THRUNNING          pid:274450 tid:8 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106268147102",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1519.55 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40697964.75660857,
+            "end_timestamp": 40699484.302719675,
+            "duration_us": 1519.5461111068726,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40697964.75660857,
+                    "raw": "t:0x18be133d9e CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40699484.302719675,
+                    "raw": "t:0x18be4fc8a4 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106866267168",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1480.56 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40927029.344917655,
+            "end_timestamp": 40928509.90578122,
+            "duration_us": 1480.5608635619283,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40927029.344917655,
+                    "raw": "t:0x18e1b9d420 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40928509.90578122,
+                    "raw": "t:0x18e1f4d182 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-9-107973870007",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 9 in process 1 remained ready for 1440.01 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 9,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41351212.72004204,
+            "end_timestamp": 41352652.728527404,
+            "duration_us": 1440.0084853619337,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41351212.72004204,
+                    "raw": "t:0x1923be81b7 CPU:00 THREAD          :THREADY            pid:1 tid:9 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41352652.728527404,
+                    "raw": "t:0x1923f7e179 CPU:00 THREAD          :THRUNNING          pid:1 tid:9 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-107322834146",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 1428.01 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41101882.74442071,
+            "end_timestamp": 41103310.75049283,
+            "duration_us": 1428.006072126329,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41101882.74442071,
+                    "raw": "t:0x18fcf07ce2 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41103310.75049283,
+                    "raw": "t:0x18fd296238 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-110504434361",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1346.04 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42320353.72515028,
+            "end_timestamp": 42321699.76936961,
+            "duration_us": 1346.0442193299532,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42320353.72515028,
+                    "raw": "t:0x19ba93dab9 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42321699.76936961,
+                    "raw": "t:0x19bac97c11 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107151102414",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1286.03 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41036113.91182952,
+            "end_timestamp": 41037399.94321671,
+            "duration_us": 1286.031387194991,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41036113.91182952,
+                    "raw": "t:0x18f2b411ce CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41037399.94321671,
+                    "raw": "t:0x18f2e74f08 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109543901370",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1265.96 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41952494.31589798,
+            "end_timestamp": 41953760.27407243,
+            "duration_us": 1265.9581744521856,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41952494.31589798,
+                    "raw": "t:0x19815348ba CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41953760.27407243,
+                    "raw": "t:0x198185b936 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-65544-2-109934452532",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 2 in process 65544 remained ready for 1194.35 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 65544,
+                    "tid": 2,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42102065.35727007,
+            "end_timestamp": 42103259.709981605,
+            "duration_us": 1194.3527115359902,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42102065.35727007,
+                    "raw": "t:0x19989a9f34 CPU:00 THREAD          :THREADY            pid:65544 tid:2 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42103259.709981605,
+                    "raw": "t:0x1998ca3554 CPU:00 THREAD          :THRUNNING          pid:65544 tid:2 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109957609210",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1131.58 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42110933.768838584,
+            "end_timestamp": 42112065.34900548,
+            "duration_us": 1131.5801668986678,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42110933.768838584,
+                    "raw": "t:0x1999fbf6fa CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42112065.34900548,
+                    "raw": "t:0x199a290cd6 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-110212915514",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 1096.81 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42208709.51110648,
+            "end_timestamp": 42209806.32027458,
+            "duration_us": 1096.8091680929065,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42208709.51110648,
+                    "raw": "t:0x19a933a13a CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42209806.32027458,
+                    "raw": "t:0x19a95f546e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-5-110175901721",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 5 in process 274450 remained ready for 1072.43 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 5,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42194534.18120658,
+            "end_timestamp": 42195606.60831855,
+            "duration_us": 1072.4271119758487,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42194534.18120658,
+                    "raw": "t:0x19a6fed819 CPU:00 THREAD          :THREADY            pid:274450 tid:5 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42195606.60831855,
+                    "raw": "t:0x19a729929c CPU:00 THREAD          :THRUNNING          pid:274450 tid:5 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108532882628",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 993.85 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41565300.163630575,
+            "end_timestamp": 41566294.01859491,
+            "duration_us": 993.854964338243,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41565300.163630575,
+                    "raw": "t:0x1945105cc4 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41566294.01859491,
+                    "raw": "t:0x194537f5dc CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105460937830",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 992.17 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40388824.38483253,
+            "end_timestamp": 40389816.557773925,
+            "duration_us": 992.1729413941503,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40388824.38483253,
+                    "raw": "t:0x188df63466 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40389816.557773925,
+                    "raw": "t:0x188e1dbc56 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106018404756",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 976.62 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40602319.86702576,
+            "end_timestamp": 40603296.490446344,
+            "duration_us": 976.6234205812216,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40602319.86702576,
+                    "raw": "t:0x18af307994 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40603296.490446344,
+                    "raw": "t:0x18af5762ea CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-108808076672",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 964.96 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41670692.398362875,
+            "end_timestamp": 41671657.35638757,
+            "duration_us": 964.9580246955156,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41670692.398362875,
+                    "raw": "t:0x1955777d80 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41671657.35638757,
+                    "raw": "t:0x19559defda CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108588470410",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 945.91 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41586588.85318082,
+            "end_timestamp": 41587534.76512972,
+            "duration_us": 945.9119489043951,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41586588.85318082,
+                    "raw": "t:0x194860908a CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41587534.76512972,
+                    "raw": "t:0x19488640a0 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105729508484",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 940.63 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40491680.031695925,
+            "end_timestamp": 40492620.660897925,
+            "duration_us": 940.6292020007968,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40491680.031695925,
+                    "raw": "t:0x189df84484 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40492620.660897925,
+                    "raw": "t:0x189e1dbeb8 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107887805880",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 921.29 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41318252.37488714,
+            "end_timestamp": 41319173.666952915,
+            "duration_us": 921.2920657768846,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41318252.37488714,
+                    "raw": "t:0x191e9d45b8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41319173.666952915,
+                    "raw": "t:0x191ec1fab0 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109372465741",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 909.58 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41886838.88313343,
+            "end_timestamp": 41887748.46154855,
+            "duration_us": 909.5784151256084,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41886838.88313343,
+                    "raw": "t:0x19771b624d CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41887748.46154855,
+                    "raw": "t:0x19773f9fcb CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108968689734",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 902.15 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41732203.06656388,
+            "end_timestamp": 41733105.220640056,
+            "duration_us": 902.1540761739016,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41732203.06656388,
+                    "raw": "t:0x195f0a4046 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41733105.220640056,
+                    "raw": "t:0x195f2e320a CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106911453718",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 897.96 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40944334.630363226,
+            "end_timestamp": 40945232.585509636,
+            "duration_us": 897.9551464095712,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40944334.630363226,
+                    "raw": "t:0x18e46b5216 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40945232.585509636,
+                    "raw": "t:0x18e48f1906 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107700048200",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 895.56 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41246346.01675625,
+            "end_timestamp": 41247241.5729519,
+            "duration_us": 895.5561956465244,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41246346.01675625,
+                    "raw": "t:0x19136c5148 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41247241.5729519,
+                    "raw": "t:0x19138fffc0 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105709923152",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 844.75 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40484179.35371086,
+            "end_timestamp": 40485024.10377554,
+            "duration_us": 844.7500646784902,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40484179.35371086,
+                    "raw": "t:0x189ccd6b50 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40485024.10377554,
+                    "raw": "t:0x189cef1392 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105948195786",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 836.90 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40575431.63885411,
+            "end_timestamp": 40576268.54177624,
+            "duration_us": 836.9029221311212,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40575431.63885411,
+                    "raw": "t:0x18ab012bca CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40576268.54177624,
+                    "raw": "t:0x18ab228402 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-18-109932898324",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 18 in process 163853 remained ready for 834.99 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 18,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42101470.13561492,
+            "end_timestamp": 42102305.12136792,
+            "duration_us": 834.9857529997826,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42101470.13561492,
+                    "raw": "t:0x199882e814 CPU:00 THREAD          :THREADY            pid:163853 tid:18 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42102305.12136792,
+                    "raw": "t:0x1998a42cbe CPU:00 THREAD          :THRUNNING          pid:163853 tid:18 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106015734098",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 827.26 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40601297.07376056,
+            "end_timestamp": 40602124.33415684,
+            "duration_us": 827.2603962793946,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40601297.07376056,
+                    "raw": "t:0x18af07b952 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40602124.33415684,
+                    "raw": "t:0x18af28af30 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107420891686",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 763.47 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41139436.25801692,
+            "end_timestamp": 41140199.72945488,
+            "duration_us": 763.4714379608631,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41139436.25801692,
+                    "raw": "t:0x1902c8ba26 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41140199.72945488,
+                    "raw": "t:0x1902e72562 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-8-107502363584",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 8 in process 274450 remained ready for 757.18 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 8,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41170637.89767923,
+            "end_timestamp": 41171395.07608419,
+            "duration_us": 757.178404957056,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41170637.89767923,
+                    "raw": "t:0x1907a3e3c0 CPU:00 THREAD          :THREADY            pid:274450 tid:8 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41171395.07608419,
+                    "raw": "t:0x1907c20ecc CPU:00 THREAD          :THRUNNING          pid:274450 tid:8 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108731472570",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 738.26 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41641354.99926044,
+            "end_timestamp": 41642093.26256681,
+            "duration_us": 738.2633063718677,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41641354.99926044,
+                    "raw": "t:0x1950e69aba CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41642093.26256681,
+                    "raw": "t:0x19510404d8 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-4-108255957944",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 4 in process 913427 remained ready for 732.03 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 4,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41459245.13832888,
+            "end_timestamp": 41459977.16528243,
+            "duration_us": 732.026953548193,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41459245.13832888,
+                    "raw": "t:0x19348ed3b8 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41459977.16528243,
+                    "raw": "t:0x1934abfe3a CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105445733432",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 724.10 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40383001.491794266,
+            "end_timestamp": 40383725.58964878,
+            "duration_us": 724.0978545174003,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40383001.491794266,
+                    "raw": "t:0x188d0e3438 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40383725.58964878,
+                    "raw": "t:0x188d2b0dda CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-65544-15-109931391928",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 15 in process 65544 remained ready for 701.10 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 65544,
+                    "tid": 15,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42100893.22472497,
+            "end_timestamp": 42101594.32114557,
+            "duration_us": 701.0964206010103,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42100893.22472497,
+                    "raw": "t:0x19986bebb8 CPU:00 THREAD          :THREADY            pid:65544 tid:15 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42101594.32114557,
+                    "raw": "t:0x199887dabe CPU:00 THREAD          :THRUNNING          pid:65544 tid:15 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108255894118",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 699.77 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41459220.694613904,
+            "end_timestamp": 41459920.46900737,
+            "duration_us": 699.7743934690952,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41459220.694613904,
+                    "raw": "t:0x19348dda66 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41459920.46900737,
+                    "raw": "t:0x1934a9bbf0 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106246304614",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 683.11 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40689599.64597982,
+            "end_timestamp": 40690282.75792928,
+            "duration_us": 683.1119494587183,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40689599.64597982,
+                    "raw": "t:0x18bcc5f366 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40690282.75792928,
+                    "raw": "t:0x18bce12afc CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106832895156",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 637.15 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40914248.72339304,
+            "end_timestamp": 40914885.87000613,
+            "duration_us": 637.1466130912304,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40914248.72339304,
+                    "raw": "t:0x18dfbc9cb4 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40914885.87000613,
+                    "raw": "t:0x18dfd5ff74 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-6-107980144807",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 6 in process 1 remained ready for 629.05 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 6,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41353615.80691444,
+            "end_timestamp": 41354244.85898363,
+            "duration_us": 629.0520691871643,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41353615.80691444,
+                    "raw": "t:0x19241e40a7 CPU:00 THREAD          :THREADY            pid:1 tid:6 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41354244.85898363,
+                    "raw": "t:0x19243750d7 CPU:00 THREAD          :THRUNNING          pid:1 tid:6 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106790831138",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 617.91 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40898139.287322395,
+            "end_timestamp": 40898757.197138526,
+            "duration_us": 617.9098161309958,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40898139.287322395,
+                    "raw": "t:0x18dd3ac422 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40898757.197138526,
+                    "raw": "t:0x18dd5362ac CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-9-107318986390",
+            "type": "scheduling_latency",
+            "severity": "critical",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 9 in process 1 remained ready for 615.97 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 9,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41100409.15292269,
+            "end_timestamp": 41101025.127186924,
+            "duration_us": 615.9742642343044,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41100409.15292269,
+                    "raw": "t:0x18fcb5c696 CPU:00 THREAD          :THREADY            pid:1 tid:9 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41101025.127186924,
+                    "raw": "t:0x18fcce5162 CPU:00 THREAD          :THRUNNING          pid:1 tid:9 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106096457182",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 589.99 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40632211.93693705,
+            "end_timestamp": 40632801.931759536,
+            "duration_us": 589.9948224872351,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40632211.93693705,
+                    "raw": "t:0x18b3d775de CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40632801.931759536,
+                    "raw": "t:0x18b3eef7ae CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-105999634128",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 584.13 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40595131.199700356,
+            "end_timestamp": 40595715.32812316,
+            "duration_us": 584.1284228041768,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40595131.199700356,
+                    "raw": "t:0x18ae120ed0 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40595715.32812316,
+                    "raw": "t:0x18ae2954ca CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108660244098",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 578.49 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41614076.32806709,
+            "end_timestamp": 41614654.816810966,
+            "duration_us": 578.488743878901,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41614076.32806709,
+                    "raw": "t:0x194ca7be82 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41614654.816810966,
+                    "raw": "t:0x194cbecaf6 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901139-1-107978032651",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901139 remained ready for 565.09 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901139,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41352806.905538134,
+            "end_timestamp": 41353371.99477869,
+            "duration_us": 565.0892405584455,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41352806.905538134,
+                    "raw": "t:0x1923fe060b CPU:00 THREAD          :THREADY            pid:901139 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41353371.99477869,
+                    "raw": "t:0x19241489d3 CPU:00 THREAD          :THRUNNING          pid:901139 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108425692466",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 540.45 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41524249.09090279,
+            "end_timestamp": 41524789.53651581,
+            "duration_us": 540.4456130191684,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41524249.09090279,
+                    "raw": "t:0x193eacc532 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41524789.53651581,
+                    "raw": "t:0x193ec24d9e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-65544-15-108015092215",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 15 in process 65544 remained ready for 533.48 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 65544,
+                    "tid": 15,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41366999.76455279,
+            "end_timestamp": 41367533.24156621,
+            "duration_us": 533.4770134240389,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41366999.76455279,
+                    "raw": "t:0x19263381f7 CPU:00 THREAD          :THREADY            pid:65544 tid:15 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41367533.24156621,
+                    "raw": "t:0x192648c34f CPU:00 THREAD          :THRUNNING          pid:65544 tid:15 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108015684087",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 514.53 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41367226.43629266,
+            "end_timestamp": 41367740.96986741,
+            "duration_us": 514.533574745059,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41367226.43629266,
+                    "raw": "t:0x19263c89f7 CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41367740.96986741,
+                    "raw": "t:0x1926510a17 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108260397648",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 479.78 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41460945.43067282,
+            "end_timestamp": 41461425.21546126,
+            "duration_us": 479.78478844463825,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41460945.43067282,
+                    "raw": "t:0x1934d29250 CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41461425.21546126,
+                    "raw": "t:0x1934e5b002 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107412810854",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 479.50 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41136341.50737989,
+            "end_timestamp": 41136821.00646954,
+            "duration_us": 479.49908965080976,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41136341.50737989,
+                    "raw": "t:0x19024d6c66 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41136821.00646954,
+                    "raw": "t:0x190260872e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-109950807938",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 443.32 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42108329.05674277,
+            "end_timestamp": 42108772.38008403,
+            "duration_us": 443.3233412578702,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42108329.05674277,
+                    "raw": "t:0x1999942f82 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42108772.38008403,
+                    "raw": "t:0x1999a5d94e CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-107320388346",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 418.61 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41100946.06598116,
+            "end_timestamp": 41101364.6798233,
+            "duration_us": 418.6138421446085,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41100946.06598116,
+                    "raw": "t:0x18fccb2afa CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41101364.6798233,
+                    "raw": "t:0x18fcdbd8be CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108527774398",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 414.08 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41563343.84303802,
+            "end_timestamp": 41563757.92093306,
+            "duration_us": 414.0778950378299,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41563343.84303802,
+                    "raw": "t:0x1944c26abe CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41563757.92093306,
+                    "raw": "t:0x1944d2ea3e CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108395790540",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 406.83 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41512797.42298828,
+            "end_timestamp": 41513204.25347847,
+            "duration_us": 406.8304901868105,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41512797.42298828,
+                    "raw": "t:0x193ce480cc CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41513204.25347847,
+                    "raw": "t:0x193cf4b660 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108262935850",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 405.79 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41461917.496699736,
+            "end_timestamp": 41462323.290095635,
+            "duration_us": 405.7933958992362,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41461917.496699736,
+                    "raw": "t:0x1934f94d2a CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41462323.290095635,
+                    "raw": "t:0x193509782a CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108016449873",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 404.72 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41367519.71261758,
+            "end_timestamp": 41367924.43291962,
+            "duration_us": 404.7203020378947,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41367519.71261758,
+                    "raw": "t:0x1926483951 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41367924.43291962,
+                    "raw": "t:0x192658595f CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-8-110188448358",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 8 in process 274450 remained ready for 393.91 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 8,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42199339.220198646,
+            "end_timestamp": 42199733.12683954,
+            "duration_us": 393.906640894711,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42199339.220198646,
+                    "raw": "t:0x19a7be4a66 CPU:00 THREAD          :THREADY            pid:274450 tid:8 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42199733.12683954,
+                    "raw": "t:0x19a7cdfc28 CPU:00 THREAD          :THRUNNING          pid:274450 tid:8 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108005574091",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 381.85 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41363354.56807892,
+            "end_timestamp": 41363736.41332853,
+            "duration_us": 381.84524960815907,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41363354.56807892,
+                    "raw": "t:0x1925a245cb CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41363736.41332853,
+                    "raw": "t:0x1925b17c87 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-8-107518826036",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 8 in process 274450 remained ready for 380.81 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 8,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41176942.59301433,
+            "end_timestamp": 41177323.40040371,
+            "duration_us": 380.80738937854767,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41176942.59301433,
+                    "raw": "t:0x19089f1634 CPU:00 THREAD          :THREADY            pid:274450 tid:8 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41177323.40040371,
+                    "raw": "t:0x1908ae425a CPU:00 THREAD          :THRUNNING          pid:274450 tid:8 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-14-107323316854",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 14 in process 163853 remained ready for 374.39 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 14,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41102067.60915871,
+            "end_timestamp": 41102441.99483573,
+            "duration_us": 374.3856770172715,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41102067.60915871,
+                    "raw": "t:0x18fcf7da76 CPU:00 THREAD          :THREADY            pid:163853 tid:14 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41102441.99483573,
+                    "raw": "t:0x18fd06c51c CPU:00 THREAD          :THRUNNING          pid:163853 tid:14 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-897026-1-107980062855",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 897026 remained ready for 373.73 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 897026,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41353584.42140807,
+            "end_timestamp": 41353958.15449696,
+            "duration_us": 373.73308888822794,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41353584.42140807,
+                    "raw": "t:0x19241d0087 CPU:00 THREAD          :THREADY            pid:897026 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41353958.15449696,
+                    "raw": "t:0x19242be485 CPU:00 THREAD          :THRUNNING          pid:897026 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-107996610313",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 368.83 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41359921.671852924,
+            "end_timestamp": 41360290.50133941,
+            "duration_us": 368.82948648929596,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41359921.671852924,
+                    "raw": "t:0x1925197f09 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41360290.50133941,
+                    "raw": "t:0x1925283103 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-105359045744",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 362.52 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40349802.338828236,
+            "end_timestamp": 40350164.862260595,
+            "duration_us": 362.5234323590994,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40349802.338828236,
+                    "raw": "t:0x1887e37470 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40350164.862260595,
+                    "raw": "t:0x1887f1e618 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-65544-15-108012304787",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 15 in process 65544 remained ready for 358.81 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 65544,
+                    "tid": 15,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41365932.25138351,
+            "end_timestamp": 41366291.06379532,
+            "duration_us": 358.8124118074775,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41365932.25138351,
+                    "raw": "t:0x192608f993 CPU:00 THREAD          :THREADY            pid:65544 tid:15 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41366291.06379532,
+                    "raw": "t:0x1926174561 CPU:00 THREAD          :THRUNNING          pid:65544 tid:15 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106303708550",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 357.47 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40711583.87576013,
+            "end_timestamp": 40711941.34852799,
+            "duration_us": 357.47276785969734,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40711583.87576013,
+                    "raw": "t:0x18c031dd86 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40711941.34852799,
+                    "raw": "t:0x18c0401baa CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-108051141310",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 357.33 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41380805.639952205,
+            "end_timestamp": 41381162.96565795,
+            "duration_us": 357.3257057443261,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41380805.639952205,
+                    "raw": "t:0x19285992be CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41381162.96565795,
+                    "raw": "t:0x192867cf62 CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-3-108035018696",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 901136 remained ready for 354.14 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41374631.09382291,
+            "end_timestamp": 41374985.23624662,
+            "duration_us": 354.14242371171713,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41374631.09382291,
+                    "raw": "t:0x1927638fc8 CPU:00 THREAD          :THREADY            pid:901136 tid:3 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41374985.23624662,
+                    "raw": "t:0x192771abf4 CPU:00 THREAD          :THRUNNING          pid:901136 tid:3 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106958803066",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 344.25 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40962468.21176747,
+            "end_timestamp": 40962812.46579585,
+            "duration_us": 344.25402837991714,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40962468.21176747,
+                    "raw": "t:0x18e73dd07a CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40962812.46579585,
+                    "raw": "t:0x18e74b87ca CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-9-108017488361",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 9 in process 1 remained ready for 342.39 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 9,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41367917.42678855,
+            "end_timestamp": 41368259.81879608,
+            "duration_us": 342.39200752973557,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41367917.42678855,
+                    "raw": "t:0x19265811e9 CPU:00 THREAD          :THREADY            pid:1 tid:9 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41368259.81879608,
+                    "raw": "t:0x192665b63b CPU:00 THREAD          :THRUNNING          pid:1 tid:9 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108255065700",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 334.31 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41458903.43184526,
+            "end_timestamp": 41459237.745393805,
+            "duration_us": 334.31354854255915,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41458903.43184526,
+                    "raw": "t:0x1934813664 CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41459237.745393805,
+                    "raw": "t:0x19348e8850 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-107998247035",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 327.70 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41360548.49424598,
+            "end_timestamp": 41360876.19612694,
+            "duration_us": 327.701880954206,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41360548.49424598,
+                    "raw": "t:0x192532787b CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41360876.19612694,
+                    "raw": "t:0x19253f86f7 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109571953474",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 316.28 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41963237.54960511,
+            "end_timestamp": 41963553.8327256,
+            "duration_us": 316.2831204906106,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41963237.54960511,
+                    "raw": "t:0x1982ff5342 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41963553.8327256,
+                    "raw": "t:0x19830bed46 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-4-108254187856",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 4 in process 913427 remained ready for 312.64 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 4,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41458567.24019097,
+            "end_timestamp": 41458879.88352411,
+            "duration_us": 312.64333314448595,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41458567.24019097,
+                    "raw": "t:0x193473d150 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41458879.88352411,
+                    "raw": "t:0x1934804634 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108014926473",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 304.52 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41366936.28963336,
+            "end_timestamp": 41367240.805486806,
+            "duration_us": 304.5158534422517,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41366936.28963336,
+                    "raw": "t:0x192630fa89 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41367240.805486806,
+                    "raw": "t:0x19263d1c87 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-107979386031",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 302.49 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41353325.21523906,
+            "end_timestamp": 41353627.70132894,
+            "duration_us": 302.48608987778425,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41353325.21523906,
+                    "raw": "t:0x192412acaf CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41353627.70132894,
+                    "raw": "t:0x19241eb9f9 CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-901136-1-108268079940",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 901136 remained ready for 288.20 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 901136,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41463887.55074917,
+            "end_timestamp": 41464175.74730355,
+            "duration_us": 288.19655438512564,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41463887.55074917,
+                    "raw": "t:0x193547cb44 CPU:00 THREAD          :THREADY            pid:901136 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41464175.74730355,
+                    "raw": "t:0x19355346ce CPU:00 THREAD          :THRUNNING          pid:901136 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-49157-1-108268201522",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 49157 remained ready for 268.48 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 49157,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41463934.113525376,
+            "end_timestamp": 41464202.58920333,
+            "duration_us": 268.4756779521704,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41463934.113525376,
+                    "raw": "t:0x193549a632 CPU:00 THREAD          :THREADY            pid:49157 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41464202.58920333,
+                    "raw": "t:0x1935545896 CPU:00 THREAD          :THRUNNING          pid:49157 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-14-106246751800",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 14 in process 163853 remained ready for 266.59 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 14,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40689770.90670624,
+            "end_timestamp": 40690037.49815083,
+            "duration_us": 266.5914445966482,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40689770.90670624,
+                    "raw": "t:0x18bcccc638 CPU:00 THREAD          :THREADY            pid:163853 tid:14 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40690037.49815083,
+                    "raw": "t:0x18bcd76564 CPU:00 THREAD          :THRUNNING          pid:163853 tid:14 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-6-108268511038",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 6 in process 1 remained ready for 262.97 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 6,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41464052.65018573,
+            "end_timestamp": 41464315.6194598,
+            "duration_us": 262.9692740738392,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41464052.65018573,
+                    "raw": "t:0x19354e5f3e CPU:00 THREAD          :THREADY            pid:1 tid:6 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41464315.6194598,
+                    "raw": "t:0x193558d978 CPU:00 THREAD          :THRUNNING          pid:1 tid:6 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-4-108052358446",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 4 in process 913427 remained ready for 262.00 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 4,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41381271.77170836,
+            "end_timestamp": 41381533.7758873,
+            "duration_us": 262.00417894124985,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41381271.77170836,
+                    "raw": "t:0x19286c252e CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41381533.7758873,
+                    "raw": "t:0x1928769590 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-18-106572696046",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 18 in process 163853 remained ready for 260.53 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 18,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40814599.16237908,
+            "end_timestamp": 40814859.68904333,
+            "duration_us": 260.526664249599,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40814599.16237908,
+                    "raw": "t:0x18d03a49ee CPU:00 THREAD          :THREADY            pid:163853 tid:18 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40814859.68904333,
+                    "raw": "t:0x18d044ab3e CPU:00 THREAD          :THRUNNING          pid:163853 tid:18 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-3-110111732630",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 3 in process 1 remained ready for 260.01 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 3,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42169959.07121172,
+            "end_timestamp": 42170219.08315857,
+            "duration_us": 260.011946849525,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42169959.07121172,
+                    "raw": "t:0x19a32bb396 CPU:00 THREAD          :THREADY            pid:1 tid:3 priority:254 policy:8"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42170219.08315857,
+                    "raw": "t:0x19a3360fa6 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 priority:254 policy:8"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-108049781454",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 259.61 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41380284.850109994,
+            "end_timestamp": 41380544.45610413,
+            "duration_us": 259.6059941351414,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41380284.850109994,
+                    "raw": "t:0x192844d2ce CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41380544.45610413,
+                    "raw": "t:0x19284f2aba CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-9-107505530378",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 9 in process 1 remained ready for 244.14 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 9,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41171850.69826076,
+            "end_timestamp": 41172094.84205222,
+            "duration_us": 244.1437914595008,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41171850.69826076,
+                    "raw": "t:0x1907d4360a CPU:00 THREAD          :THREADY            pid:1 tid:9 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41172094.84205222,
+                    "raw": "t:0x1907ddf040 CPU:00 THREAD          :THRUNNING          pid:1 tid:9 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-8-110168319765",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 8 in process 274450 remained ready for 242.81 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 8,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42191630.487235345,
+            "end_timestamp": 42191873.29751044,
+            "duration_us": 242.81027509272099,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42191630.487235345,
+                    "raw": "t:0x19a68b2715 CPU:00 THREAD          :THREADY            pid:274450 tid:8 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42191873.29751044,
+                    "raw": "t:0x19a694d3b1 CPU:00 THREAD          :THRUNNING          pid:274450 tid:8 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-107897027791",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 232.33 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41321784.129407205,
+            "end_timestamp": 41322016.456144966,
+            "duration_us": 232.3267377614975,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41321784.129407205,
+                    "raw": "t:0x191f29fccf CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41322016.456144966,
+                    "raw": "t:0x191f333e7d CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-274450-5-110175005157",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 5 in process 274450 remained ready for 230.94 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 274450,
+                    "tid": 5,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 42194190.820274174,
+            "end_timestamp": 42194421.76064512,
+            "duration_us": 230.94037094712257,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 42194190.820274174,
+                    "raw": "t:0x19a6f129e5 CPU:00 THREAD          :THREADY            pid:274450 tid:5 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 42194421.76064512,
+                    "raw": "t:0x19a6fa5d6f CPU:00 THREAD          :THRUNNING          pid:274450 tid:5 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-109117391513",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 228.69 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41789152.01999937,
+            "end_timestamp": 41789380.70541789,
+            "duration_us": 228.68541851639748,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41789152.01999937,
+                    "raw": "t:0x1967e74299 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41789380.70541789,
+                    "raw": "t:0x1967f05f23 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-28-107496185860",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 28 in process 163853 remained ready for 228.24 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 28,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41168271.98841588,
+            "end_timestamp": 41168500.22958426,
+            "duration_us": 228.24116837978363,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41168271.98841588,
+                    "raw": "t:0x190745a004 CPU:00 THREAD          :THREADY            pid:163853 tid:28 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41168500.22958426,
+                    "raw": "t:0x19074eb806 CPU:00 THREAD          :THRUNNING          pid:163853 tid:28 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913428-1-108013199245",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913428 remained ready for 227.88 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913428,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41366274.80577213,
+            "end_timestamp": 41366502.68081712,
+            "duration_us": 227.87504498660564,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41366274.80577213,
+                    "raw": "t:0x1926169f8d CPU:00 THREAD          :THREADY            pid:913428 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41366502.68081712,
+                    "raw": "t:0x19261fb3d3 CPU:00 THREAD          :THRUNNING          pid:913428 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106872854744",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 226.86 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40929552.21694648,
+            "end_timestamp": 40929779.079407535,
+            "duration_us": 226.862461052835,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40929552.21694648,
+                    "raw": "t:0x18e21e58d8 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40929779.079407535,
+                    "raw": "t:0x18e22762ca CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-163853-14-108589144178",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 14 in process 163853 remained ready for 225.14 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 163853,
+                    "tid": 14,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41586846.8889805,
+            "end_timestamp": 41587072.02422765,
+            "duration_us": 225.1352471485734,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41586846.8889805,
+                    "raw": "t:0x19486ad872 CPU:00 THREAD          :THREADY            pid:163853 tid:14 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41587072.02422765,
+                    "raw": "t:0x194873d0c6 CPU:00 THREAD          :THRUNNING          pid:163853 tid:14 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-108984050171",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 214.18 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41738085.71852235,
+            "end_timestamp": 41738299.89993978,
+            "duration_us": 214.18141743540764,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41738085.71852235,
+                    "raw": "t:0x195ff4a1fb CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41738299.89993978,
+                    "raw": "t:0x195ffd2a95 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-1-1-106272439908",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 1 remained ready for 213.51 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 1,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 40699608.7908,
+            "end_timestamp": 40699822.301246524,
+            "duration_us": 213.51044652611017,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 40699608.7908,
+                    "raw": "t:0x18be54be64 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 40699822.301246524,
+                    "raw": "t:0x18be5d4026 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:1"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-65544-2-108945893267",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 2 in process 65544 remained ready for 209.50 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 65544,
+                    "tid": 2,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41723472.606535725,
+            "end_timestamp": 41723682.10647582,
+            "duration_us": 209.499940097332,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41723472.606535725,
+                    "raw": "t:0x195dae6793 CPU:00 THREAD          :THREADY            pid:65544 tid:2 priority:21 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41723682.10647582,
+                    "raw": "t:0x195db6c06d CPU:00 THREAD          :THRUNNING          pid:65544 tid:2 priority:21 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        },
+        {
+            "id": "scheduling-913427-1-107996148845",
+            "type": "scheduling_latency",
+            "severity": "high",
+            "title": "Excessive scheduling latency",
+            "description": "Thread 1 in process 913427 remained ready for 206.50 microseconds before execution.",
+            "threads": [
+                {
+                    "pid": 913427,
+                    "tid": 1,
+                    "role": "delayed thread"
+                }
+            ],
+            "start_timestamp": 41359744.941488154,
+            "end_timestamp": 41359951.44580362,
+            "duration_us": 206.5043154656887,
+            "evidence": [
+                {
+                    "event": "THREADY",
+                    "timestamp": 41359744.941488154,
+                    "raw": "t:0x192512746d CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+                },
+                {
+                    "event": "THRUNNING",
+                    "timestamp": 41359951.44580362,
+                    "raw": "t:0x19251aaeb9 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+                }
+            ],
+            "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+            "confidence": "medium"
+        }
+    ]
+}
