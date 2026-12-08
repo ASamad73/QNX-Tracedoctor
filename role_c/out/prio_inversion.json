@@ -1,0 +1,2356 @@
+{
+  "buggy": {
+    "trace": "prio_inversion-buggy-1.txt",
+    "process": "prio_inversion",
+    "pids": [
+      643091
+    ],
+    "cpu_count": 1,
+    "event_count": 8671,
+    "warnings": [],
+    "inversion_checked": true,
+    "qnx_release": "8.0.0",
+    "duration_us": 95147.2,
+    "findings": [
+      {
+        "finding": {
+          "id": "priority-inversion-2-69373475696",
+          "type": "priority_inversion",
+          "severity": "critical",
+          "title": "Potential priority inversion",
+          "description": "High-priority thread 2 was blocked on a mutex associated with low-priority thread 4. Medium-priority thread 3 executed during the observed blocking interval.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 2,
+              "role": "high-priority waiter"
+            },
+            {
+              "pid": 643091,
+              "tid": 4,
+              "role": "mutex owner"
+            },
+            {
+              "pid": 643091,
+              "tid": 3,
+              "role": "interfering thread"
+            }
+          ],
+          "start_timestamp": 26568255.360745937,
+          "end_timestamp": 26645166.15686295,
+          "duration_us": 76910.79611701518,
+          "evidence": [
+            {
+              "event": "HIGH_MUTEX_LOCK",
+              "timestamp": 26568223.620605405,
+              "raw": "t:0x1026f9f7b2 CPU:00 KER_CALL        :SYNC_MUTEX_LOCK/80\nsync_p:0x0000005e74567028\ncount:-1879048192\nowner:1343422468"
+            },
+            {
+              "event": "THMUTEX",
+              "timestamp": 26568255.360745937,
+              "raw": "t:0x1026fb3b70 CPU:00 THREAD          :THMUTEX            pid:643091 tid:2 priority:30 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26568273.499172732,
+              "raw": "t:0x1026fbf472 CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26568383.014491472,
+              "raw": "t:0x102700517a CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26613900.216588717,
+              "raw": "t:0x102e15da8c CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26614473.514499515,
+              "raw": "t:0x102e2cb20e CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26617209.27579063,
+              "raw": "t:0x102e99b232 CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "timestamp": 26629910.596367598,
+              "raw": "t:0x103093c0c4 CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "LOW_MUTEX_UNLOCK",
+              "timestamp": 26645144.39473373,
+              "raw": "t:0x1032f2b608 CPU:00 KER_CALL        :SYNC_MUTEX_UNLOCK/81\nsync_p:0x0000005e74567028\ncount:-1879048192\nowner:-804061180"
+            },
+            {
+              "event": "HIGH_THREAD_RESUMED",
+              "timestamp": 26645166.15686295,
+              "raw": "t:0x1032f39400 CPU:00 THREAD          :THREADY            pid:643091 tid:2 priority:30 policy:1"
+            }
+          ],
+          "suggested_fix": "Create the mutex with priority inheritance using PTHREAD_PRIO_INHERIT. Verify that the owning thread inherits the highest priority of its blocked waiters.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "priority_inversion",
+          "title": "Potential priority inversion",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "High-priority thread 2 was blocked on a mutex associated with low-priority thread 4. Medium-priority thread 3 executed during the observed blocking interval.",
+          "detector_fix": "Create the mutex with priority inheritance using PTHREAD_PRIO_INHERIT. Verify that the owning thread inherits the highest priority of its blocked waiters.",
+          "duration_us": 76910.8,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "high",
+          "threads": [
+            {
+              "role": "high-priority waiter",
+              "pid": 643091,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            },
+            {
+              "role": "mutex owner",
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            },
+            {
+              "role": "interfering thread",
+              "pid": 643091,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 643091,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 60836.6
+            },
+            {
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 15159.2
+            },
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 193.3
+            }
+          ],
+          "unattributed_us": 158.8,
+          "evidence": [
+            {
+              "event": "HIGH_MUTEX_LOCK",
+              "offset_us": 13371.1,
+              "pid": 643091,
+              "tid": 2,
+              "thread": "high"
+            },
+            {
+              "event": "THMUTEX",
+              "offset_us": 13402.8,
+              "pid": 643091,
+              "tid": 2,
+              "thread": "high"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 13420.9,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 13530.5,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 59047.7,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 59621.0,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 62356.7,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "MEDIUM_THREAD_RUNNING",
+              "offset_us": 75058.0,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "LOW_MUTEX_UNLOCK",
+              "offset_us": 90291.8,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "HIGH_THREAD_RESUMED",
+              "offset_us": 90313.6,
+              "pid": 643091,
+              "tid": 2,
+              "thread": "high"
+            }
+          ],
+          "owner_ready_us": 61751.6,
+          "owner_source": "metadata file, confirmed by an unlock of the same sync_p"
+        },
+        "explanation": "The high-priority thread (priority 30) was blocked for 76.91 ms waiting for a mutex owned by the low-priority thread (priority 10). The trace confirms the low-priority thread held the lock and was ready to run for 61.75 ms, but the medium-priority thread (priority 20) executed for 60.84 ms during that interval. This prevented the low-priority owner from running, causing a priority inversion that delayed the high-priority thread.",
+        "fix": "Create the mutex with pthread_mutexattr_setprotocol(&attr, PTHREAD_PRIO_INHERIT) to ensure the owner inherits the highest priority of any blocked waiter. This allows the low-priority owner to run at the high-priority level until it releases the lock, preventing the medium-priority thread from interfering.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-4-69373521114",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 643091 remained ready for 61716.37 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26568272.754670776,
+          "end_timestamp": 26629989.123707246,
+          "duration_us": 61716.36903646961,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26568272.754670776,
+              "raw": "t:0x1026fbecda CPU:00 THREAD          :THREADY            pid:643091 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26629989.123707246,
+              "raw": "t:0x103096e1ba CPU:00 THREAD          :THRUNNING          pid:643091 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 4 in process 643091 remained ready for 61716.37 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 61716.4,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 643091,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 60836.6
+            },
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 193.3
+            },
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 190.8
+            }
+          ],
+          "unattributed_us": 140.6,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 13420.2,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 75136.6,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "The low priority thread (priority 10) waited 61.72 ms to run because the mid priority thread (priority 20) held the CPU for 60.84 ms. In QNX, a higher priority thread preempts lower priority threads and keeps the processor until it blocks or yields, regardless of the scheduling policy. This behavior is expected when a higher priority task is actively executing.",
+        "fix": "If the low priority thread has a tighter deadline, lower the priority of the mid priority thread or insert blocking calls to allow the low priority thread to run.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-4-69577175194",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 643091 remained ready for 632.26 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26646267.024792228,
+          "end_timestamp": 26646899.280058105,
+          "duration_us": 632.2552658766508,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26646267.024792228,
+              "raw": "t:0x10331f709a CPU:00 THREAD          :THREADY            pid:643091 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26646899.280058105,
+              "raw": "t:0x103338a176 CPU:00 THREAD          :THRUNNING          pid:643091 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 4 in process 643091 remained ready for 632.26 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 632.3,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 487.8
+            },
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 87.6
+            },
+            {
+              "pid": 630800,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 49.8
+            }
+          ],
+          "unattributed_us": 7.0,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 91414.5,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 92046.7,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "The thread named low (priority 10, FIFO) was ready to run for 632.3 \u00b5s before the scheduler dispatched it. During this wait, tid 1 of prio_inversion (priority 10, RR) ran for 487.8 \u00b5s. Because both threads share the same priority, the FIFO thread had to wait for the RR thread to yield or block, as QNX only preempts threads of strictly higher priority.",
+        "fix": "If this delay is unacceptable, raise the priority of the low thread using pthread_setschedparam so that it preempts the RR thread immediately when it becomes ready.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-3-69493169630",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 3 in process 643091 remained ready for 378.46 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 3,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26614095.056274235,
+          "end_timestamp": 26614473.514499515,
+          "duration_us": 378.45822528004646,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26614095.056274235,
+              "raw": "t:0x102e1d9dde CPU:00 THREAD          :THREADY            pid:643091 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26614473.514499515,
+              "raw": "t:0x102e2cb20e CPU:00 THREAD          :THRUNNING          pid:643091 tid:3 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 3 in process 643091 remained ready for 378.46 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 378.5,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "mid",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 193.3
+            },
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 137.5
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 32.5
+            }
+          ],
+          "unattributed_us": 15.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 59242.5,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 59621.0,
+              "pid": 643091,
+              "tid": 3,
+              "thread": "mid"
+            }
+          ]
+        },
+        "explanation": "The mid thread, running at priority 20, was ready to run for 378.5 microseconds before the scheduler dispatched it. During this delay, the system thread pf purge ran for 193.3 microseconds at priority 21, which is higher than mid. Because QNX uses priority-based preemption, the higher priority system thread kept the CPU, preventing mid from executing until pf purge blocked or yielded.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-4-69574344784",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 643091 remained ready for 355.46 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26645183.05062341,
+          "end_timestamp": 26645538.509712614,
+          "duration_us": 355.459089204669,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26645183.05062341,
+              "raw": "t:0x1032f44050 CPU:00 THREAD          :THREADY            pid:643091 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26645538.509712614,
+              "raw": "t:0x10330269ea CPU:00 THREAD          :THRUNNING          pid:643091 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 4 in process 643091 remained ready for 355.46 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 355.5,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 30,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 179.2
+            },
+            {
+              "pid": 643091,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 123.8
+            }
+          ],
+          "unattributed_us": 52.4,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90330.5,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90685.9,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "The low priority thread (priority 10) was ready to run for 355.5 \u00b5s before the scheduler dispatched it. During this wait, the system thread proc_pool_thread (priority 30) occupied the CPU for 179.2 \u00b5s. The high priority thread (priority 30) also ran for 123.8 \u00b5s, but the system thread is the primary external factor delaying the low priority thread.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-1-69369981746",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 643091 remained ready for 307.93 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26566917.267838147,
+          "end_timestamp": 26567225.199821968,
+          "duration_us": 307.93198382109404,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26566917.267838147,
+              "raw": "t:0x1026c5eb32 CPU:00 THREAD          :THREADY            pid:643091 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26567225.199821968,
+              "raw": "t:0x1026d23008 CPU:00 THREAD          :THRUNNING          pid:643091 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 643091 remained ready for 307.93 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 307.9,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 643091,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 304.8
+            }
+          ],
+          "unattributed_us": 3.2,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 12064.7,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 12372.6,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 307.9 \u00b5s before the scheduler dispatched it. During that wait high (priority 30) ran for 304.8 \u00b5s. A higher-priority thread keeps the CPU until it blocks, whatever its scheduling policy.",
+        "fix": "If the delayed thread has the tighter deadline, give the busy thread a lower priority than the delayed thread, or make it block between chunks of work.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-4-69575623800",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 643091 remained ready for 297.42 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26645672.88082663,
+          "end_timestamp": 26645970.297869235,
+          "duration_us": 297.4170426055789,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26645672.88082663,
+              "raw": "t:0x103307c478 CPU:00 THREAD          :THREADY            pid:643091 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26645970.297869235,
+              "raw": "t:0x1033139e0e CPU:00 THREAD          :THRUNNING          pid:643091 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 4 in process 643091 remained ready for 297.42 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 297.4,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 149.5
+            },
+            {
+              "pid": 630800,
+              "tid": 3,
+              "name": "tid 3 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 112.0
+            },
+            {
+              "pid": 643091,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 14.9
+            }
+          ],
+          "unattributed_us": 10.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90820.3,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 91117.7,
+              "pid": 643091,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "low (priority 10) was ready to run for 297.4 \u00b5s before the scheduler dispatched it. During that wait tid 1 of prio_inversion (priority 10) ran for 149.5 \u00b5s. Both run at the same priority, so the delayed thread had to wait its turn.",
+        "fix": "If this delay matters, raise the delayed thread's priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-1-69575225966",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 643091 remained ready for 278.47 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26645520.520645782,
+          "end_timestamp": 26645798.98582427,
+          "duration_us": 278.46517848595977,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26645520.520645782,
+              "raw": "t:0x103301b26e CPU:00 THREAD          :THREADY            pid:643091 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26645798.98582427,
+              "raw": "t:0x10330ccab6 CPU:00 THREAD          :THRUNNING          pid:643091 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 643091 remained ready for 278.47 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 278.5,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 630800,
+              "tid": 3,
+              "name": "tid 3 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 112.0
+            },
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 84.6
+            },
+            {
+              "pid": 643091,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 58.8
+            }
+          ],
+          "unattributed_us": 23.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90668.0,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90946.4,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 278.5 \u00b5s before the scheduler dispatched it. During that wait tid 3 of tracelogger (priority 10) ran for 112.0 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-1-69576428686",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 643091 remained ready for 278.22 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26645981.131445035,
+          "end_timestamp": 26646259.35152,
+          "duration_us": 278.2200749628246,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26645981.131445035,
+              "raw": "t:0x1033140c8e CPU:00 THREAD          :THREADY            pid:643091 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26646259.35152,
+              "raw": "t:0x10331f2256 CPU:00 THREAD          :THRUNNING          pid:643091 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 643091 remained ready for 278.22 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 278.2,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 224.2
+            },
+            {
+              "pid": 630800,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 41.5
+            }
+          ],
+          "unattributed_us": 12.5,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 91128.6,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 91406.8,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 278.2 \u00b5s before the scheduler dispatched it. During that wait proc_pool_thread (priority 10) ran for 224.2 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-643091-1-69357275122",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 643091 remained ready for 221.60 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 643091,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 26562050.957943507,
+          "end_timestamp": 26562272.562168,
+          "duration_us": 221.60422449186444,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 26562050.957943507,
+              "raw": "t:0x10260407f2 CPU:00 THREAD          :THREADY            pid:643091 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 26562272.562168,
+              "raw": "t:0x10260cdc42 CPU:00 THREAD          :THRUNNING          pid:643091 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 643091 remained ready for 221.60 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 221.6,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 643091,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 170.8
+            },
+            {
+              "pid": 630800,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 47.2
+            }
+          ],
+          "unattributed_us": 3.6,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 7198.4,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 7420.0,
+              "pid": 643091,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 221.6 \u00b5s before the scheduler dispatched it. During that wait proc_pool_thread (priority 10) ran for 170.8 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      }
+    ],
+    "other_findings": 112
+  },
+  "fixed": {
+    "trace": "prio_inversion-fixed-1.txt",
+    "process": "prio_inversion",
+    "pids": [
+      913427
+    ],
+    "cpu_count": 1,
+    "event_count": 8812,
+    "warnings": [],
+    "inversion_checked": true,
+    "qnx_release": "8.0.0",
+    "duration_us": 96155.0,
+    "findings": [
+      {
+        "finding": {
+          "id": "scheduling-913427-4-108093464896",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 913427 remained ready for 61405.95 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41397014.48388498,
+          "end_timestamp": 41458420.4354347,
+          "duration_us": 61405.951549716294,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41397014.48388498,
+              "raw": "t:0x192adf6140 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41458420.4354347,
+              "raw": "t:0x19346df7f0 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 4 in process 913427 remained ready for 61405.95 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 61406.0,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 913427,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 60294.2
+            },
+            {
+              "pid": 913427,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 653.3
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 30,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 326.8
+            }
+          ],
+          "unattributed_us": 109.6,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 28684.8,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90090.8,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "The low priority thread (priority 10) was ready to run for 61.41 ms before the scheduler dispatched it. During this wait, the mid priority thread (priority 20) ran for 60.29 ms. In QNX, a higher-priority FIFO thread keeps the CPU until it blocks, so the lower-priority thread cannot run until the higher-priority thread yields or blocks.",
+        "fix": "If the low priority thread has the tighter deadline, lower the priority of the mid priority thread below 10, or modify the mid priority thread to block between chunks of work using a sleep or wait operation.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-1-108095589484",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 913427 remained ready for 60813.73 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41397828.14639726,
+          "end_timestamp": 41458641.87957595,
+          "duration_us": 60813.733178690076,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41397828.14639726,
+              "raw": "t:0x192affcc6c CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41458641.87957595,
+              "raw": "t:0x193476ca9e CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 1 in process 913427 remained ready for 60813.73 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 60813.7,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 913427,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 60294.2
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 279.0
+            },
+            {
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 67.7
+            }
+          ],
+          "unattributed_us": 90.0,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 29498.5,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90312.2,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "The thread tid 1 of prio_inversion, which runs at priority 10, waited 60.81 ms before the scheduler gave it the CPU. During this time, the thread mid ran for 60.29 ms because it has a higher priority of 20. In QNX, a higher priority thread always preempts a lower priority thread and keeps the CPU until it blocks, regardless of the scheduling policy.",
+        "fix": "If the delayed thread has the tighter deadline, lower the priority of the busy thread mid to be below priority 10, or modify the code so that mid blocks between chunks of work to allow the lower priority thread to run.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-3-108054002096",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 3 in process 913427 remained ready for 15948.18 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 3,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41381901.24734708,
+          "end_timestamp": 41397849.42368107,
+          "duration_us": 15948.176333993673,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41381901.24734708,
+              "raw": "t:0x19288539b0 CPU:00 THREAD          :THREADY            pid:913427 tid:3 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41397849.42368107,
+              "raw": "t:0x192b00a572 CPU:00 THREAD          :THRUNNING          pid:913427 tid:3 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 3 in process 913427 remained ready for 15948.18 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 15948.2,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "mid",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 3,
+              "name": "mid",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 30,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 15113.2
+            },
+            {
+              "pid": 913427,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 653.3
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 30,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 134.6
+            }
+          ],
+          "unattributed_us": 47.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 13571.6,
+              "pid": 913427,
+              "tid": 3,
+              "thread": "mid"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 29519.8,
+              "pid": 913427,
+              "tid": 3,
+              "thread": "mid"
+            }
+          ]
+        },
+        "explanation": "The mid thread, running at priority 20, was ready to execute for 15.95 ms before the scheduler dispatched it. During this delay, the low thread ran for 15.11 ms at priority 30, which is higher than its own base priority of 10. Because the low thread held the CPU at a higher priority, it preempted the mid thread and prevented it from running until the low thread blocked or yielded.",
+        "fix": "Investigate why the low thread was running at priority 30 instead of its base priority of 10, as this may be due to priority inheritance on a mutex or a server taking a client's priority. Do not change the low thread's own priority to fix this, as the elevated priority is likely temporary and caused by another mechanism.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-4-108255957944",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 913427 remained ready for 732.03 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41459245.13832888,
+          "end_timestamp": 41459977.16528243,
+          "duration_us": 732.026953548193,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41459245.13832888,
+              "raw": "t:0x19348ed3b8 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41459977.16528243,
+              "raw": "t:0x1934abfe3a CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 4 in process 913427 remained ready for 732.03 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 732.0,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 542.3
+            },
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 125.3
+            },
+            {
+              "pid": 901136,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 53.2
+            }
+          ],
+          "unattributed_us": 11.3,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90915.5,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 91647.5,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "The thread named low (priority 10, FIFO) was ready to run for 732.0 \u00b5s before the scheduler dispatched it. During this interval, tid 1 of prio_inversion (priority 10, RR) consumed 542.3 \u00b5s of CPU time. Because both threads share the same priority level, the FIFO thread had to wait for the RR thread to yield its time slice before it could execute.",
+        "fix": "If this delay is unacceptable, raise the priority of the low thread using pthread_setschedparam() so that it preempts the RR thread immediately upon becoming ready.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-1-108260397648",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 913427 remained ready for 479.78 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41460945.43067282,
+          "end_timestamp": 41461425.21546126,
+          "duration_us": 479.78478844463825,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41460945.43067282,
+              "raw": "t:0x1934d29250 CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41461425.21546126,
+              "raw": "t:0x1934e5b002 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 913427 remained ready for 479.78 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 479.8,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 201.7
+            },
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 182.1
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 70.4
+            }
+          ],
+          "unattributed_us": 25.6,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 92615.8,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 93095.6,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "The thread tid 1 of prio_inversion, which runs at priority 10, was ready to execute for 479.8 microseconds before the scheduler finally dispatched it. During this delay, the system thread pf purge, which runs at a higher priority of 21, occupied the CPU for 201.7 microseconds. Because pf purge is a system thread outside of your program, it preempted your thread and caused the scheduling latency.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-1-108262935850",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 913427 remained ready for 405.79 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41461917.496699736,
+          "end_timestamp": 41462323.290095635,
+          "duration_us": 405.7933958992362,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41461917.496699736,
+              "raw": "t:0x1934f94d2a CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41462323.290095635,
+              "raw": "t:0x193509782a CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 913427 remained ready for 405.79 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 405.8,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 25,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 338.0
+            },
+            {
+              "pid": 49157,
+              "tid": 2,
+              "name": "tid 2 of devc-ser8250",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 29.3
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 20.6
+            }
+          ],
+          "unattributed_us": 17.9,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 93587.9,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 93993.7,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 405.8 \u00b5s before the scheduler dispatched it. During that wait tid 1 of devc-ser8250 (priority 25) ran for 338.0 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-1-108255065700",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 913427 remained ready for 334.31 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41458903.43184526,
+          "end_timestamp": 41459237.745393805,
+          "duration_us": 334.31354854255915,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41458903.43184526,
+              "raw": "t:0x1934813664 CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41459237.745393805,
+              "raw": "t:0x19348e8850 CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 913427 remained ready for 334.31 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 334.3,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 275.3
+            },
+            {
+              "pid": 901136,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 44.0
+            }
+          ],
+          "unattributed_us": 15.0,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90573.8,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90908.1,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 334.3 \u00b5s before the scheduler dispatched it. During that wait proc_pool_thread (priority 10) ran for 275.3 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-4-108254187856",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 913427 remained ready for 312.64 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41458567.24019097,
+          "end_timestamp": 41458879.88352411,
+          "duration_us": 312.64333314448595,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41458567.24019097,
+              "raw": "t:0x193473d150 CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41458879.88352411,
+              "raw": "t:0x1934804634 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 4 in process 913427 remained ready for 312.64 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 312.6,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 901136,
+              "tid": 3,
+              "name": "tid 3 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 134.1
+            },
+            {
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 87.5
+            },
+            {
+              "pid": 901136,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 60.7
+            }
+          ],
+          "unattributed_us": 16.6,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 90237.6,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 90550.2,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "low (priority 10) was ready to run for 312.6 \u00b5s before the scheduler dispatched it. During that wait tid 3 of tracelogger (priority 10) ran for 134.1 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-4-108052358446",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 4 in process 913427 remained ready for 262.00 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 4,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41381271.77170836,
+          "end_timestamp": 41381533.7758873,
+          "duration_us": 262.00417894124985,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41381271.77170836,
+              "raw": "t:0x19286c252e CPU:00 THREAD          :THREADY            pid:913427 tid:4 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41381533.7758873,
+              "raw": "t:0x1928769590 CPU:00 THREAD          :THRUNNING          pid:913427 tid:4 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 4 in process 913427 remained ready for 262.00 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 262.0,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "low",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 4,
+              "name": "low",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 181.3
+            },
+            {
+              "pid": 901136,
+              "tid": 1,
+              "name": "tid 1 of tracelogger",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 38.7
+            },
+            {
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 38.1
+            }
+          ],
+          "unattributed_us": 3.9,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 12942.1,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 13204.1,
+              "pid": 913427,
+              "tid": 4,
+              "thread": "low"
+            }
+          ]
+        },
+        "explanation": "low (priority 10) was ready to run for 262.0 \u00b5s before the scheduler dispatched it. During that wait proc_pool_thread (priority 10) ran for 181.3 \u00b5s. That is a system thread outside prio_inversion.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-913427-1-108049781454",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 913427 remained ready for 259.61 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 913427,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 41380284.850109994,
+          "end_timestamp": 41380544.45610413,
+          "duration_us": 259.6059941351414,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 41380284.850109994,
+              "raw": "t:0x192844d2ce CPU:00 THREAD          :THREADY            pid:913427 tid:1 priority:10 policy:2"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 41380544.45610413,
+              "raw": "t:0x19284f2aba CPU:00 THREAD          :THRUNNING          pid:913427 tid:1 priority:10 policy:2"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 913427 remained ready for 259.61 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 259.6,
+          "process": "prio_inversion",
+          "cpu_count": 1,
+          "subject": "tid 1 of prio_inversion",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 913427,
+              "tid": 1,
+              "name": "tid 1 of prio_inversion",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 913427,
+              "tid": 2,
+              "name": "high",
+              "priority": 30,
+              "base_priority": 30,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 256.4
+            }
+          ],
+          "unattributed_us": 3.2,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 11955.2,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 12214.8,
+              "pid": 913427,
+              "tid": 1,
+              "thread": "tid 1 of prio_inversion"
+            }
+          ]
+        },
+        "explanation": "tid 1 of prio_inversion (priority 10) was ready to run for 259.6 \u00b5s before the scheduler dispatched it. During that wait high (priority 30) ran for 256.4 \u00b5s. A higher-priority thread keeps the CPU until it blocks, whatever its scheduling policy.",
+        "fix": "If the delayed thread has the tighter deadline, give the busy thread a lower priority than the delayed thread, or make it block between chunks of work.",
+        "source": "template",
+        "note": null
+      }
+    ],
+    "other_findings": 110
+  }
+}

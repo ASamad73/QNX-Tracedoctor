@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace Doctor: sched_latency</title><style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d232b}
+main{max-width:1020px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px}h2{margin-top:32px;border-bottom:1px solid #d5dbe1;padding-bottom:4px}
+.meta,.legend,.source,.note{color:#5b6672;font-size:13px}
+.timeline{width:100%;background:#fff;border:1px solid #d5dbe1;border-radius:6px}
+.timeline .grid{stroke:#e6eaee}.timeline .tick{font-size:10px;fill:#5b6672;text-anchor:middle}
+.timeline .lane{font-size:12px;text-anchor:end;fill:#1d232b}
+.timeline .band{fill:#d6336c;fill-opacity:.12;stroke:#d6336c;stroke-width:1.5}
+.timeline a:hover .band{fill-opacity:.3}
+.timeline .ev{fill:#1d232b;stroke:#1d232b;stroke-width:1.2}
+.timeline a:hover .ev{fill:#d6336c;stroke:#d6336c}
+.legend span{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;vertical-align:middle}
+.legend .bandkey{background:#d6336c1f;border:1.5px solid #d6336c}
+.legend .evkey{width:2px;height:13px;background:#1d232b}
+.warn{background:#fff4e5;border:1px solid #f0b37e;border-radius:6px;padding:6px 12px;margin:12px 0}
+.warn p{margin:2px 0}
+.finding{background:#fff;border:1px solid #d5dbe1;border-left:5px solid #a9b4c0;
+border-radius:6px;padding:12px 16px;margin:14px 0}
+.finding:target{box-shadow:0 0 0 2px #d6336c80}
+.finding.critical{border-left-color:#c92a2a}.finding.high{border-left-color:#e8590c}
+.finding header{display:flex;gap:10px;align-items:baseline}
+.finding h3{margin:0;font-size:17px}.finding h4{margin:10px 0 2px;font-size:14px}
+.finding p{margin:4px 0}.rank{color:#5b6672}
+.badge{font-size:12px;text-transform:uppercase;color:#fff;background:#5b6672;padding:1px 6px;border-radius:3px}
+.critical .badge{background:#c92a2a}.high .badge{background:#e8590c}
+.duration{margin-left:auto;font-weight:600}
+.threads{margin:4px 0;padding-left:20px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+td,th{border:1px solid #e1e5ea;padding:3px 6px;text-align:left;vertical-align:top}
+td.num{text-align:right;white-space:nowrap}code{font-size:12px;white-space:pre-wrap}
+table.cpu{width:auto;min-width:55%}
+.sys{font-size:11px;color:#5b6672;border:1px solid #c3cad2;border-radius:3px;padding:0 4px;margin-left:4px}
+tr:target td{background:#fff3bf}
+.clean{background:#e6f4ea;border:1px solid #9fd3ad;padding:10px;border-radius:6px}
+details{margin-top:8px}summary{cursor:pointer;color:#33508a}a{color:#33508a}
+</style></head>
+<body><main>
+<h1>Trace Doctor report: sched_latency</h1>
+<p class="meta">Rule-based detectors found these problems in QNX kernel traces.
+Explanations are written from each finding plus facts measured in the trace, such
+as thread names, priorities and which threads ran. When an LLM writes them, it
+rewrites the rule-based explanation from those facts, keeping its cause and fix,
+and never sees raw trace lines. Timings come from a QNX guest
+under QEMU and will differ on real hardware.</p>
+
+<section class="compare">
+  <h2>Before and after the fix</h2>
+  <table><tr><th>Finding type</th><th>Thread</th><th>Buggy run</th><th>Fixed run</th></tr>
+  <tr><td>scheduling latency</td><td>periodic</td><td><a href="#buggy-scheduling-634899-2-72021268858">2 (worst 45.00 ms)</a></td><td>none</td></tr><tr><td>scheduling latency</td><td>tid 1 of sched_latency</td><td><a href="#buggy-scheduling-634899-1-72326247884">3 (worst 2.80 ms)</a></td><td><a href="#fixed-scheduling-905235-1-110966821657">5 (worst 1.63 ms)</a></td></tr><tr><td>scheduling latency</td><td>spinner</td><td><a href="#buggy-scheduling-634899-3-72007125346">2 (worst 262.9 µs)</a></td><td><a href="#fixed-scheduling-905235-3-110950090937">6 (worst 2.29 ms)</a></td></tr></table>
+  <p class="meta">Only findings that involve sched_latency are counted,
+  matched by type and by the thread each finding is about. A count links to the
+  worst finding in that row. Both timelines use the same scale.</p>
+</section>
+<section class="run">
+  <h2>Buggy run: sched_latency-buggy-1.txt</h2>
+  
+  <p class="meta">QNX 8.0.0, 1 CPU,
+  captured Sun Nov 22 19:55:38 2026. 8150 events.
+  Process sched_latency (pid
+  634899) ran for 264.38 ms
+  from its exec to its last event. Times below count from the exec.</p>
+  <p class="summary">7 findings for sched_latency. Worst: <a href="#buggy-scheduling-634899-2-72021268858">scheduling latency, critical, 45.00 ms</a>. Priority inversion was not checked: the detector needs a metadata file that matches this trace.</p>
+  <svg viewBox="0 0 990 112" class="timeline" role="img" aria-label="Thread states over time"><line x1="140.0" y1="16" x2="140.0" y2="108" class="grid"/><text x="140.0" y="12" class="tick">0.0 µs</text><line x1="295.1" y1="16" x2="295.1" y2="108" class="grid"/><text x="295.1" y="12" class="tick">50.00 ms</text><line x1="450.2" y1="16" x2="450.2" y2="108" class="grid"/><text x="450.2" y="12" class="tick">100.00 ms</text><line x1="605.2" y1="16" x2="605.2" y2="108" class="grid"/><text x="605.2" y="12" class="tick">150.00 ms</text><line x1="760.3" y1="16" x2="760.3" y2="108" class="grid"/><text x="760.3" y="12" class="tick">200.00 ms</text><line x1="915.4" y1="16" x2="915.4" y2="108" class="grid"/><text x="915.4" y="12" class="tick">250.00 ms</text><text x="132" y="49" class="lane">tid 1<title>tid 1</title></text><rect x="140.2" y="37" width="4.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.33 ms</title></rect><rect x="144.5" y="37" width="1.0" height="16" fill="#2f8f46"><title>tid 1 RUNNING 325.9 µs</title></rect><rect x="145.7" y="37" width="1.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 470.3 µs</title></rect><rect x="147.2" y="37" width="0.2" height="16" fill="#e8a317"><title>tid 1 READY 68.5 µs</title></rect><rect x="147.4" y="37" width="0.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 164.4 µs</title></rect><rect x="147.9" y="37" width="0.2" height="16" fill="#a9b4c0"><title>tid 1 REPLY 78.4 µs</title></rect><rect x="148.3" y="37" width="2.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 793.9 µs</title></rect><rect x="150.9" y="37" width="0.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 165.9 µs</title></rect><rect x="151.8" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 128.7 µs</title></rect><rect x="152.3" y="37" width="0.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 176.5 µs</title></rect><rect x="153.0" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 69.8 µs</title></rect><rect x="153.3" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 70.0 µs</title></rect><rect x="154.2" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 116.9 µs</title></rect><rect x="155.0" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 121.4 µs</title></rect><rect x="155.4" y="37" width="0.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 251.2 µs</title></rect><rect x="157.5" y="37" width="0.5" height="16" fill="#e8a317"><title>tid 1 READY 174.4 µs</title></rect><rect x="158.6" y="37" width="3.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.00 ms</title></rect><rect x="161.8" y="37" width="1.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 584.6 µs</title></rect><rect x="164.2" y="37" width="2.7" height="16" fill="#2f8f46"><title>tid 1 RUNNING 860.8 µs</title></rect><rect x="167.0" y="37" width="3.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.04 ms</title></rect><rect x="170.2" y="37" width="0.4" height="16" fill="#a9b4c0"><title>tid 1 REPLY 125.8 µs</title></rect><rect x="170.6" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 84.8 µs</title></rect><rect x="170.9" y="37" width="1.0" height="16" fill="#e8a317"><title>tid 1 READY 336.9 µs</title></rect><rect x="171.9" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 69.2 µs</title></rect><rect x="172.2" y="37" width="0.3" height="16" fill="#a9b4c0"><title>tid 1 REPLY 112.1 µs</title></rect><rect x="172.7" y="37" width="0.2" height="16" fill="#e8a317"><title>tid 1 READY 70.8 µs</title></rect><rect x="172.9" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 110.8 µs</title></rect><rect x="173.2" y="37" width="724.6" height="16" fill="#a9b4c0"><title>tid 1 JOIN 233.62 ms</title></rect><rect x="898.0" y="37" width="1.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 352.8 µs</title></rect><rect x="899.1" y="37" width="0.4" height="16" fill="#e8a317"><title>tid 1 READY 117.6 µs</title></rect><rect x="899.5" y="37" width="0.6" height="16" fill="#2f8f46"><title>tid 1 RUNNING 180.1 µs</title></rect><rect x="900.1" y="37" width="11.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 3.57 ms</title></rect><rect x="911.2" y="37" width="0.4" height="16" fill="#e8a317"><title>tid 1 READY 114.4 µs</title></rect><rect x="911.6" y="37" width="5.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.65 ms</title></rect><rect x="916.7" y="37" width="0.6" height="16" fill="#a9b4c0"><title>tid 1 REPLY 180.7 µs</title></rect><rect x="917.4" y="37" width="7.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 2.42 ms</title></rect><rect x="924.9" y="37" width="10.9" height="16" fill="#a9b4c0"><title>tid 1 REPLY 3.52 ms</title></rect><rect x="935.9" y="37" width="8.7" height="16" fill="#e8a317"><title>tid 1 READY 2.80 ms</title></rect><rect x="944.5" y="37" width="1.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 405.1 µs</title></rect><rect x="945.8" y="37" width="0.4" height="16" fill="#e8a317"><title>tid 1 READY 114.4 µs</title></rect><rect x="946.3" y="37" width="7.7" height="16" fill="#2f8f46"><title>tid 1 RUNNING 2.50 ms</title></rect><rect x="954.6" y="37" width="0.5" height="16" fill="#a9b4c0"><title>tid 1 REPLY 160.5 µs</title></rect><rect x="955.2" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 94.0 µs</title></rect><rect x="955.9" y="37" width="0.5" height="16" fill="#e8a317"><title>tid 1 READY 151.3 µs</title></rect><rect x="956.4" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 65.1 µs</title></rect><rect x="956.6" y="37" width="1.3" height="16" fill="#a9b4c0"><title>tid 1 REPLY 417.9 µs</title></rect><rect x="957.9" y="37" width="1.4" height="16" fill="#e8a317"><title>tid 1 READY 450.1 µs</title></rect><rect x="959.3" y="37" width="0.6" height="16" fill="#2f8f46"><title>tid 1 RUNNING 203.3 µs</title></rect><text x="132" y="73" class="lane">periodic<title>periodic</title></text><rect x="170.9" y="61" width="1.0" height="16" fill="#2f8f46"><title>periodic RUNNING 334.0 µs</title></rect><rect x="171.9" y="61" width="401.6" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 129.49 ms</title></rect><rect x="573.6" y="61" width="139.6" height="16" fill="#e8a317"><title>periodic READY 45.00 ms</title></rect><rect x="713.1" y="61" width="2.6" height="16" fill="#2f8f46"><title>periodic RUNNING 838.8 µs</title></rect><rect x="715.9" y="61" width="7.6" height="16" fill="#2f8f46"><title>periodic RUNNING 2.46 ms</title></rect><rect x="723.5" y="61" width="51.5" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 16.62 ms</title></rect><rect x="775.1" y="61" width="0.7" height="16" fill="#e8a317"><title>periodic READY 229.6 µs</title></rect><rect x="775.8" y="61" width="3.4" height="16" fill="#2f8f46"><title>periodic RUNNING 1.09 ms</title></rect><rect x="779.1" y="61" width="53.6" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 17.30 ms</title></rect><rect x="832.8" y="61" width="0.2" height="16" fill="#e8a317"><title>periodic READY 70.6 µs</title></rect><rect x="833.0" y="61" width="3.9" height="16" fill="#2f8f46"><title>periodic RUNNING 1.25 ms</title></rect><rect x="836.9" y="61" width="53.7" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 17.32 ms</title></rect><rect x="890.7" y="61" width="5.3" height="16" fill="#2f8f46"><title>periodic RUNNING 1.69 ms</title></rect><rect x="896.0" y="61" width="1.4" height="16" fill="#a9b4c0"><title>periodic REPLY 441.8 µs</title></rect><rect x="898.5" y="61" width="0.6" height="16" fill="#e8a317"><title>periodic READY 194.6 µs</title></rect><rect x="899.1" y="61" width="0.3" height="16" fill="#2f8f46"><title>periodic RUNNING 104.7 µs</title></rect><text x="132" y="97" class="lane">spinner<title>spinner</title></text><rect x="172.7" y="85" width="0.2" height="16" fill="#2f8f46"><title>spinner RUNNING 68.6 µs</title></rect><rect x="172.9" y="85" width="344.4" height="16" fill="#a9b4c0"><title>spinner NANOSLEEP 111.04 ms</title></rect><rect x="517.3" y="85" width="0.3" height="16" fill="#e8a317"><title>spinner READY 109.9 µs</title></rect><rect x="517.6" y="85" width="8.6" height="16" fill="#2f8f46"><title>spinner RUNNING 2.77 ms</title></rect><rect x="526.2" y="85" width="0.8" height="16" fill="#e8a317"><title>spinner READY 246.1 µs</title></rect><rect x="527.0" y="85" width="29.8" height="16" fill="#2f8f46"><title>spinner RUNNING 9.61 ms</title></rect><rect x="556.8" y="85" width="0.8" height="16" fill="#e8a317"><title>spinner READY 262.9 µs</title></rect><rect x="557.6" y="85" width="15.6" height="16" fill="#2f8f46"><title>spinner RUNNING 5.02 ms</title></rect><rect x="573.2" y="85" width="0.5" height="16" fill="#e8a317"><title>spinner READY 171.6 µs</title></rect><rect x="573.7" y="85" width="136.6" height="16" fill="#2f8f46"><title>spinner RUNNING 44.03 ms</title></rect><rect x="710.2" y="85" width="0.5" height="16" fill="#a9b4c0"><title>spinner REPLY 162.6 µs</title></rect><rect x="710.8" y="85" width="0.5" height="16" fill="#2f8f46"><title>spinner RUNNING 146.0 µs</title></rect><a href="#buggy-scheduling-634899-2-72021268858"><rect x="573.6" y="59" width="139.6" height="20" class="band"><title>#1 Excessive scheduling latency, 45.00 ms</title></rect></a><a href="#buggy-scheduling-634899-1-72326247884"><rect x="935.9" y="35" width="8.7" height="20" class="band"><title>#2 Excessive scheduling latency, 2.80 ms</title></rect></a><a href="#buggy-scheduling-634899-1-72344804425"><rect x="957.9" y="35" width="2.0" height="20" class="band"><title>#3 Excessive scheduling latency, 450.1 µs</title></rect></a><a href="#buggy-scheduling-634899-1-71682287499"><rect x="170.9" y="35" width="2.0" height="20" class="band"><title>#4 Excessive scheduling latency, 336.9 µs</title></rect></a><a href="#buggy-scheduling-634899-3-72007125346"><rect x="556.8" y="83" width="2.0" height="20" class="band"><title>#5 Excessive scheduling latency, 262.9 µs</title></rect></a><a href="#buggy-scheduling-634899-3-71981397636"><rect x="526.2" y="83" width="2.0" height="20" class="band"><title>#6 Excessive scheduling latency, 246.1 µs</title></rect></a><a href="#buggy-scheduling-634899-2-72190882681"><rect x="775.1" y="59" width="2.0" height="20" class="band"><title>#7 Excessive scheduling latency, 229.6 µs</title></rect></a><a href="#buggy-scheduling-634899-2-72021268858-ev0"><path class="ev" d="M570.1,55 h7 l-3.5,6 z M573.6,61 V77"><title>THREADY at 139.79 ms, finding #1</title></path></a><a href="#buggy-scheduling-634899-2-72021268858-ev1"><path class="ev" d="M709.6,55 h7 l-3.5,6 z M713.1,61 V77"><title>THRUNNING at 184.79 ms, finding #1</title></path></a><a href="#buggy-scheduling-634899-1-72326247884-ev0"><path class="ev" d="M932.4,31 h7 l-3.5,6 z M935.9,37 V53"><title>THREADY at 256.60 ms, finding #2</title></path></a><a href="#buggy-scheduling-634899-1-72326247884-ev1"><path class="ev" d="M941.0,31 h7 l-3.5,6 z M944.5,37 V53"><title>THRUNNING at 259.39 ms, finding #2</title></path></a><a href="#buggy-scheduling-634899-1-72344804425-ev0"><path class="ev" d="M954.4,31 h7 l-3.5,6 z M957.9,37 V53"><title>THREADY at 263.70 ms, finding #3</title></path></a><a href="#buggy-scheduling-634899-1-72344804425-ev1"><path class="ev" d="M955.8,31 h7 l-3.5,6 z M959.3,37 V53"><title>THRUNNING at 264.15 ms, finding #3</title></path></a><a href="#buggy-scheduling-634899-1-71682287499-ev0"><path class="ev" d="M167.4,31 h7 l-3.5,6 z M170.9,37 V53"><title>THREADY at 9.96 ms, finding #4</title></path></a><a href="#buggy-scheduling-634899-1-71682287499-ev1"><path class="ev" d="M168.4,31 h7 l-3.5,6 z M171.9,37 V53"><title>THRUNNING at 10.30 ms, finding #4</title></path></a><a href="#buggy-scheduling-634899-3-72007125346-ev0"><path class="ev" d="M553.3,79 h7 l-3.5,6 z M556.8,85 V101"><title>THREADY at 134.37 ms, finding #5</title></path></a><a href="#buggy-scheduling-634899-3-72007125346-ev1"><path class="ev" d="M554.1,79 h7 l-3.5,6 z M557.6,85 V101"><title>THRUNNING at 134.64 ms, finding #5</title></path></a><a href="#buggy-scheduling-634899-3-71981397636-ev0"><path class="ev" d="M522.7,79 h7 l-3.5,6 z M526.2,85 V101"><title>THREADY at 124.52 ms, finding #6</title></path></a><a href="#buggy-scheduling-634899-3-71981397636-ev1"><path class="ev" d="M523.5,79 h7 l-3.5,6 z M527.0,85 V101"><title>THRUNNING at 124.77 ms, finding #6</title></path></a><a href="#buggy-scheduling-634899-2-72190882681-ev0"><path class="ev" d="M771.6,55 h7 l-3.5,6 z M775.1,61 V77"><title>THREADY at 204.75 ms, finding #7</title></path></a><a href="#buggy-scheduling-634899-2-72190882681-ev1"><path class="ev" d="M772.3,55 h7 l-3.5,6 z M775.8,61 V77"><title>THRUNNING at 204.98 ms, finding #7</title></path></a></svg>
+  <p class="legend"><span style="background:#2f8f46"></span>running
+  <span style="background:#e8a317"></span>ready, waiting for the CPU
+  <span style="background:#a9b4c0"></span>blocked (hover for the state)
+  <span class="bandkey"></span>finding, click to open
+  <span class="evkey"></span>evidence event, click for its trace line</p>
+  <h3 class="list">Findings for sched_latency, worst first</h3>
+<article class="finding critical" id="buggy-scheduling-634899-2-72021268858">
+  <header>
+    <span class="rank">#1</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">45.00 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 139.79 ms to
+  184.79 ms</p>
+  <ul class="threads"><li><b>periodic</b> (634899/2), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The periodic thread, running at priority 20, was ready to execute for 45.00 ms but was blocked from the CPU by the spinner thread, which ran at a higher priority of 30 for 44.17 ms. In QNX, a higher-priority FIFO thread retains the CPU until it voluntarily blocks or yields, which prevented the lower-priority periodic thread from running during this interval. This behavior is expected scheduler behavior when a high-priority thread monopolizes the processor.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>spinner</td><td>priority 30, FIFO</td><td class="num">44.17 ms</td></tr><tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">252.4 µs</td></tr><tr><td>pf purge <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">235.3 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">84.4 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the periodic thread has a tighter deadline, lower the spinner thread&#x27;s priority using pthread_setschedparam so it is below priority 20, or modify the spinner to call nanosleep or a blocking operation between work chunks to allow the periodic thread to run.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-2-72021268858-ev0"><td class="num">139.79 ms</td><td>periodic</td><td>THREADY</td><td><code>t:0x10c4cd597a CPU:00 THREAD          :THREADY            pid:634899 tid:2 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-634899-2-72021268858-ev1"><td class="num">184.79 ms</td><td>periodic</td><td>THRUNNING</td><td><code>t:0x10cbce23e9 CPU:00 THREAD          :THRUNNING          pid:634899 tid:2 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="buggy-scheduling-634899-1-72326247884">
+  <header>
+    <span class="rank">#2</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">2.80 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 256.60 ms to
+  259.39 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (634899/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>The thread tid 1 of sched_latency, which runs at priority 10, was ready to run for 2.80 ms but did not execute because a higher priority system thread was using the CPU. Specifically, tid 1 of devc-ser8250, a system thread outside your program, ran for 2.49 ms during this interval. In QNX, a higher priority thread always preempts a lower priority one, so your thread had to wait until the system thread blocked or yielded.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 25, RR</td><td class="num">2.49 ms</td></tr><tr><td>tid 2 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">176.4 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">128.2 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-1-72326247884-ev0"><td class="num">256.60 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x10d6faf5cc CPU:00 THREAD          :THREADY            pid:634899 tid:1 priority:10 policy:2</code></td></tr><tr id="buggy-scheduling-634899-1-72326247884-ev1"><td class="num">259.39 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x10d76a64f8 CPU:00 THREAD          :THRUNNING          pid:634899 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-634899-1-72344804425">
+  <header>
+    <span class="rank">#3</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">450.1 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 263.70 ms to
+  264.15 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (634899/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>The thread tid 1 of sched_latency became ready to run but had to wait 450.1 microseconds before the scheduler dispatched it. During this delay, the system thread tid 1 of devc-ser8250 consumed 267.4 microseconds of CPU time. Because both threads share the same priority of 10 and use the Round Robin policy, the system thread was allowed to continue executing before the delayed thread could start.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">267.4 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">80.3 µs</td></tr><tr><td>tid 1 of tracelogger <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">55.8 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">21.3 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-1-72344804425-ev0"><td class="num">263.70 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x10d8161c49 CPU:00 THREAD          :THREADY            pid:634899 tid:1 priority:10 policy:2</code></td></tr><tr id="buggy-scheduling-634899-1-72344804425-ev1"><td class="num">264.15 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x10d8280b15 CPU:00 THREAD          :THRUNNING          pid:634899 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-634899-1-71682287499">
+  <header>
+    <span class="rank">#4</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">336.9 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 9.96 ms to
+  10.30 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (634899/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>The thread tid 1 of sched_latency, which runs at priority 10, was ready to run for 336.9 microseconds before the scheduler dispatched it. During this entire period, the thread periodic, which runs at a higher priority of 20, occupied the CPU for 334.0 microseconds. Because QNX scheduling is strictly priority-based, the higher-priority periodic thread kept the CPU until it blocked, preventing the lower-priority thread from executing.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>periodic</td><td>priority 20, FIFO</td><td class="num">334.0 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">2.9 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the delayed thread has the tighter deadline, lower the priority of the periodic thread to be below 10, or modify the periodic thread to block between chunks of work so the delayed thread can run.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-1-71682287499-ev0"><td class="num">9.96 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x10b098e78b CPU:00 THREAD          :THREADY            pid:634899 tid:1 priority:10 policy:2</code></td></tr><tr id="buggy-scheduling-634899-1-71682287499-ev1"><td class="num">10.30 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x10b0a6541b CPU:00 THREAD          :THRUNNING          pid:634899 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-634899-3-72007125346">
+  <header>
+    <span class="rank">#5</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">262.9 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 134.37 ms to
+  134.64 ms</p>
+  <ul class="threads"><li><b>spinner</b> (634899/3), delayed thread; priority 30, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The spinner thread, running at priority 30 with FIFO policy, was ready to run for 262.9 microseconds before the scheduler dispatched it. During this delay, the system thread clock_cpu_0, which runs at a much higher priority of 254, occupied the CPU for 223.0 microseconds. Because QNX is a preemptive scheduler, the higher priority system thread prevented the lower priority spinner from executing until it blocked or yielded.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">223.0 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">39.8 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-3-72007125346-ev0"><td class="num">134.37 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x10c3f58962 CPU:00 THREAD          :THREADY            pid:634899 tid:3 priority:30 policy:1</code></td></tr><tr id="buggy-scheduling-634899-3-72007125346-ev1"><td class="num">134.64 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x10c4000286 CPU:00 THREAD          :THRUNNING          pid:634899 tid:3 priority:30 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-634899-3-71981397636">
+  <header>
+    <span class="rank">#6</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">246.1 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 124.52 ms to
+  124.77 ms</p>
+  <ul class="threads"><li><b>spinner</b> (634899/3), delayed thread; priority 30, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>spinner (priority 30) was ready to run for 246.1 µs before the scheduler dispatched it. During that wait clock_cpu_0 (priority 254) ran for 194.4 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">194.4 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">51.8 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-3-71981397636-ev0"><td class="num">124.52 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x10c26cf684 CPU:00 THREAD          :THREADY            pid:634899 tid:3 priority:30 policy:1</code></td></tr><tr id="buggy-scheduling-634899-3-71981397636-ev1"><td class="num">124.77 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x10c276c4d4 CPU:00 THREAD          :THRUNNING          pid:634899 tid:3 priority:30 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-634899-2-72190882681">
+  <header>
+    <span class="rank">#7</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">229.6 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 204.75 ms to
+  204.98 ms</p>
+  <ul class="threads"><li><b>periodic</b> (634899/2), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>periodic (priority 20) was ready to run for 229.6 µs before the scheduler dispatched it. During that wait clock (0) (priority 21) ran for 182.4 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">182.4 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">39.8 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">7.3 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-634899-2-72190882681-ev0"><td class="num">204.75 ms</td><td>periodic</td><td>THREADY</td><td><code>t:0x10cee97379 CPU:00 THREAD          :THREADY            pid:634899 tid:2 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-634899-2-72190882681-ev1"><td class="num">204.98 ms</td><td>periodic</td><td>THRUNNING</td><td><code>t:0x10cef298bd CPU:00 THREAD          :THRUNNING          pid:634899 tid:2 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+  
+<details class="other">
+  <summary>112 findings outside
+  sched_latency</summary>
+  <p>The detectors scan the whole system. These findings are in other processes
+  (kernel, drivers, services) or happened before sched_latency started.
+  The longest ten:</p>
+  <table><tr><th>Type</th><th>Thread</th><th>Duration</th></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">67.25 ms</td></tr><tr><td>scheduling latency</td><td>clock (0) (163853/14)</td><td class="num">59.56 ms</td></tr><tr><td>scheduling latency</td><td>async_io (65544/6)</td><td class="num">49.92 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (622608/3)</td><td class="num">48.42 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">35.84 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">28.19 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">24.82 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (622608/3)</td><td class="num">15.11 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">11.80 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (622608/3)</td><td class="num">7.77 ms</td></tr></table>
+</details>
+</section>
+<section class="run">
+  <h2>Fixed run: sched_latency-fixed-1.txt</h2>
+  
+  <p class="meta">QNX 8.0.0, 1 CPU,
+  captured Sun Nov 22 19:55:52 2026. 6926 events.
+  Process sched_latency (pid
+  905235) ran for 254.10 ms
+  from its exec to its last event. Times below count from the exec.</p>
+  <p class="summary">11 findings for sched_latency. Worst: <a href="#fixed-scheduling-905235-3-110950090937">scheduling latency, critical, 2.29 ms</a>. Priority inversion was not checked: the detector needs a metadata file that matches this trace.</p>
+  <svg viewBox="0 0 990 112" class="timeline" role="img" aria-label="Thread states over time"><line x1="140.0" y1="16" x2="140.0" y2="108" class="grid"/><text x="140.0" y="12" class="tick">0.0 µs</text><line x1="295.1" y1="16" x2="295.1" y2="108" class="grid"/><text x="295.1" y="12" class="tick">50.00 ms</text><line x1="450.2" y1="16" x2="450.2" y2="108" class="grid"/><text x="450.2" y="12" class="tick">100.00 ms</text><line x1="605.2" y1="16" x2="605.2" y2="108" class="grid"/><text x="605.2" y="12" class="tick">150.00 ms</text><line x1="760.3" y1="16" x2="760.3" y2="108" class="grid"/><text x="760.3" y="12" class="tick">200.00 ms</text><line x1="915.4" y1="16" x2="915.4" y2="108" class="grid"/><text x="915.4" y="12" class="tick">250.00 ms</text><text x="132" y="49" class="lane">tid 1<title>tid 1</title></text><rect x="140.1" y="37" width="4.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.46 ms</title></rect><rect x="144.8" y="37" width="1.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 431.5 µs</title></rect><rect x="146.1" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 140.3 µs</title></rect><rect x="146.8" y="37" width="1.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 403.4 µs</title></rect><rect x="148.0" y="37" width="0.3" height="16" fill="#e8a317"><title>tid 1 READY 85.8 µs</title></rect><rect x="148.3" y="37" width="1.9" height="16" fill="#2f8f46"><title>tid 1 RUNNING 607.4 µs</title></rect><rect x="150.2" y="37" width="1.0" height="16" fill="#e8a317"><title>tid 1 READY 313.7 µs</title></rect><rect x="151.1" y="37" width="0.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 252.4 µs</title></rect><rect x="152.1" y="37" width="0.2" height="16" fill="#e8a317"><title>tid 1 READY 71.9 µs</title></rect><rect x="152.3" y="37" width="0.6" height="16" fill="#2f8f46"><title>tid 1 RUNNING 186.5 µs</title></rect><rect x="152.9" y="37" width="0.8" height="16" fill="#e8a317"><title>tid 1 READY 250.3 µs</title></rect><rect x="153.8" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 90.0 µs</title></rect><rect x="154.1" y="37" width="0.2" height="16" fill="#a9b4c0"><title>tid 1 REPLY 80.3 µs</title></rect><rect x="154.4" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 139.7 µs</title></rect><rect x="154.9" y="37" width="0.6" height="16" fill="#2f8f46"><title>tid 1 RUNNING 182.1 µs</title></rect><rect x="155.6" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 71.1 µs</title></rect><rect x="155.9" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 87.6 µs</title></rect><rect x="156.8" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 116.0 µs</title></rect><rect x="157.5" y="37" width="0.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 124.5 µs</title></rect><rect x="158.0" y="37" width="0.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 247.7 µs</title></rect><rect x="160.8" y="37" width="3.1" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.01 ms</title></rect><rect x="164.0" y="37" width="1.9" height="16" fill="#2f8f46"><title>tid 1 RUNNING 599.3 µs</title></rect><rect x="166.5" y="37" width="2.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 892.7 µs</title></rect><rect x="169.4" y="37" width="2.4" height="16" fill="#2f8f46"><title>tid 1 RUNNING 784.7 µs</title></rect><rect x="171.8" y="37" width="0.4" height="16" fill="#a9b4c0"><title>tid 1 REPLY 122.2 µs</title></rect><rect x="172.2" y="37" width="0.3" height="16" fill="#2f8f46"><title>tid 1 RUNNING 99.3 µs</title></rect><rect x="172.5" y="37" width="1.0" height="16" fill="#e8a317"><title>tid 1 READY 317.1 µs</title></rect><rect x="173.5" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 72.2 µs</title></rect><rect x="173.7" y="37" width="0.4" height="16" fill="#a9b4c0"><title>tid 1 REPLY 123.7 µs</title></rect><rect x="174.2" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 76.0 µs</title></rect><rect x="174.4" y="37" width="719.2" height="16" fill="#a9b4c0"><title>tid 1 JOIN 231.89 ms</title></rect><rect x="893.9" y="37" width="6.7" height="16" fill="#2f8f46"><title>tid 1 RUNNING 2.16 ms</title></rect><rect x="900.6" y="37" width="0.7" height="16" fill="#a9b4c0"><title>tid 1 REPLY 225.5 µs</title></rect><rect x="901.3" y="37" width="0.3" height="16" fill="#e8a317"><title>tid 1 READY 89.1 µs</title></rect><rect x="901.6" y="37" width="10.6" height="16" fill="#2f8f46"><title>tid 1 RUNNING 3.43 ms</title></rect><rect x="912.2" y="37" width="2.0" height="16" fill="#a9b4c0"><title>tid 1 REPLY 651.8 µs</title></rect><rect x="914.2" y="37" width="5.1" height="16" fill="#e8a317"><title>tid 1 READY 1.63 ms</title></rect><rect x="919.3" y="37" width="0.2" height="16" fill="#2f8f46"><title>tid 1 RUNNING 75.1 µs</title></rect><rect x="919.5" y="37" width="0.4" height="16" fill="#e8a317"><title>tid 1 READY 120.3 µs</title></rect><rect x="920.0" y="37" width="3.8" height="16" fill="#2f8f46"><title>tid 1 RUNNING 1.22 ms</title></rect><rect x="924.3" y="37" width="0.3" height="16" fill="#a9b4c0"><title>tid 1 REPLY 89.8 µs</title></rect><rect x="924.6" y="37" width="0.5" height="16" fill="#e8a317"><title>tid 1 READY 155.7 µs</title></rect><rect x="925.4" y="37" width="0.2" height="16" fill="#e8a317"><title>tid 1 READY 65.1 µs</title></rect><rect x="926.0" y="37" width="0.8" height="16" fill="#a9b4c0"><title>tid 1 REPLY 258.7 µs</title></rect><rect x="926.8" y="37" width="0.8" height="16" fill="#e8a317"><title>tid 1 READY 255.1 µs</title></rect><rect x="927.6" y="37" width="0.5" height="16" fill="#2f8f46"><title>tid 1 RUNNING 157.3 µs</title></rect><text x="132" y="73" class="lane">periodic<title>periodic</title></text><rect x="172.5" y="61" width="1.0" height="16" fill="#2f8f46"><title>periodic RUNNING 314.0 µs</title></rect><rect x="173.5" y="61" width="403.5" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 130.10 ms</title></rect><rect x="577.1" y="61" width="3.9" height="16" fill="#2f8f46"><title>periodic RUNNING 1.25 ms</title></rect><rect x="581.0" y="61" width="55.9" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 18.03 ms</title></rect><rect x="637.0" y="61" width="5.1" height="16" fill="#2f8f46"><title>periodic RUNNING 1.66 ms</title></rect><rect x="642.1" y="61" width="57.0" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 18.38 ms</title></rect><rect x="699.2" y="61" width="3.4" height="16" fill="#2f8f46"><title>periodic RUNNING 1.08 ms</title></rect><rect x="702.5" y="61" width="58.7" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 18.92 ms</title></rect><rect x="761.3" y="61" width="3.4" height="16" fill="#2f8f46"><title>periodic RUNNING 1.08 ms</title></rect><rect x="764.6" y="61" width="59.4" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 19.14 ms</title></rect><rect x="824.1" y="61" width="4.0" height="16" fill="#2f8f46"><title>periodic RUNNING 1.29 ms</title></rect><rect x="828.1" y="61" width="57.7" height="16" fill="#a9b4c0"><title>periodic NANOSLEEP 18.61 ms</title></rect><rect x="885.8" y="61" width="0.3" height="16" fill="#e8a317"><title>periodic READY 89.0 µs</title></rect><rect x="886.1" y="61" width="5.7" height="16" fill="#2f8f46"><title>periodic RUNNING 1.82 ms</title></rect><rect x="891.8" y="61" width="1.5" height="16" fill="#a9b4c0"><title>periodic REPLY 482.3 µs</title></rect><text x="132" y="97" class="lane">spinner<title>spinner</title></text><rect x="174.4" y="85" width="0.2" height="16" fill="#2f8f46"><title>spinner RUNNING 65.5 µs</title></rect><rect x="174.6" y="85" width="340.3" height="16" fill="#a9b4c0"><title>spinner NANOSLEEP 109.73 ms</title></rect><rect x="515.0" y="85" width="0.6" height="16" fill="#e8a317"><title>spinner READY 204.4 µs</title></rect><rect x="515.6" y="85" width="61.3" height="16" fill="#2f8f46"><title>spinner RUNNING 19.75 ms</title></rect><rect x="576.9" y="85" width="4.2" height="16" fill="#e8a317"><title>spinner READY 1.34 ms</title></rect><rect x="581.0" y="85" width="33.7" height="16" fill="#2f8f46"><title>spinner RUNNING 10.86 ms</title></rect><rect x="614.7" y="85" width="0.5" height="16" fill="#e8a317"><title>spinner READY 156.4 µs</title></rect><rect x="615.2" y="85" width="12.3" height="16" fill="#2f8f46"><title>spinner RUNNING 3.95 ms</title></rect><rect x="627.6" y="85" width="9.2" height="16" fill="#2f8f46"><title>spinner RUNNING 2.97 ms</title></rect><rect x="636.8" y="85" width="5.3" height="16" fill="#e8a317"><title>spinner READY 1.72 ms</title></rect><rect x="642.1" y="85" width="56.8" height="16" fill="#2f8f46"><title>spinner RUNNING 18.32 ms</title></rect><rect x="699.0" y="85" width="3.6" height="16" fill="#e8a317"><title>spinner READY 1.16 ms</title></rect><rect x="702.6" y="85" width="5.5" height="16" fill="#2f8f46"><title>spinner RUNNING 1.79 ms</title></rect><rect x="708.1" y="85" width="1.4" height="16" fill="#e8a317"><title>spinner READY 451.5 µs</title></rect><rect x="709.5" y="85" width="8.0" height="16" fill="#2f8f46"><title>spinner RUNNING 2.57 ms</title></rect><rect x="717.6" y="85" width="3.0" height="16" fill="#2f8f46"><title>spinner RUNNING 973.8 µs</title></rect><rect x="720.6" y="85" width="0.5" height="16" fill="#a9b4c0"><title>spinner REPLY 156.1 µs</title></rect><rect x="721.1" y="85" width="0.5" height="16" fill="#e8a317"><title>spinner READY 145.4 µs</title></rect><rect x="894.4" y="85" width="7.1" height="16" fill="#e8a317"><title>spinner READY 2.29 ms</title></rect><a href="#fixed-scheduling-905235-3-110950090937"><rect x="894.4" y="83" width="7.1" height="20" class="band"><title>#1 Excessive scheduling latency, 2.29 ms</title></rect></a><a href="#fixed-scheduling-905235-3-110733286765"><rect x="636.8" y="83" width="5.3" height="20" class="band"><title>#2 Excessive scheduling latency, 1.72 ms</title></rect></a><a href="#fixed-scheduling-905235-1-110966821657"><rect x="914.2" y="35" width="5.1" height="20" class="band"><title>#3 Excessive scheduling latency, 1.63 ms</title></rect></a><a href="#fixed-scheduling-905235-3-110682819131"><rect x="576.9" y="83" width="4.2" height="20" class="band"><title>#4 Excessive scheduling latency, 1.34 ms</title></rect></a><a href="#fixed-scheduling-905235-3-110785606021"><rect x="699.0" y="83" width="3.6" height="20" class="band"><title>#5 Excessive scheduling latency, 1.16 ms</title></rect></a><a href="#fixed-scheduling-905235-3-110793296411"><rect x="708.1" y="83" width="2.0" height="20" class="band"><title>#6 Excessive scheduling latency, 451.5 µs</title></rect></a><a href="#fixed-scheduling-905235-1-110342456611"><rect x="172.5" y="35" width="2.0" height="20" class="band"><title>#7 Excessive scheduling latency, 317.1 µs</title></rect></a><a href="#fixed-scheduling-905235-1-110323614487"><rect x="150.2" y="35" width="2.0" height="20" class="band"><title>#8 Excessive scheduling latency, 313.7 µs</title></rect></a><a href="#fixed-scheduling-905235-1-110977395967"><rect x="926.8" y="35" width="2.0" height="20" class="band"><title>#9 Excessive scheduling latency, 255.1 µs</title></rect></a><a href="#fixed-scheduling-905235-1-110325961201"><rect x="152.9" y="35" width="2.0" height="20" class="band"><title>#10 Excessive scheduling latency, 250.3 µs</title></rect></a><a href="#fixed-scheduling-905235-3-110630707034"><rect x="515.0" y="83" width="2.0" height="20" class="band"><title>#11 Excessive scheduling latency, 204.4 µs</title></rect></a><a href="#fixed-scheduling-905235-3-110950090937-ev0"><path class="ev" d="M890.9,79 h7 l-3.5,6 z M894.4,85 V101"><title>THREADY at 243.21 ms, finding #1</title></path></a><a href="#fixed-scheduling-905235-3-110950090937-ev1"><path class="ev" d="M898.0,79 h7 l-3.5,6 z M901.5,85 V101"><title>THRUNNING at 245.51 ms, finding #1</title></path></a><a href="#fixed-scheduling-905235-3-110733286765-ev0"><path class="ev" d="M633.3,79 h7 l-3.5,6 z M636.8,85 V101"><title>THREADY at 160.18 ms, finding #2</title></path></a><a href="#fixed-scheduling-905235-3-110733286765-ev1"><path class="ev" d="M638.6,79 h7 l-3.5,6 z M642.1,85 V101"><title>THRUNNING at 161.89 ms, finding #2</title></path></a><a href="#fixed-scheduling-905235-1-110966821657-ev0"><path class="ev" d="M910.7,31 h7 l-3.5,6 z M914.2,37 V53"><title>THREADY at 249.62 ms, finding #3</title></path></a><a href="#fixed-scheduling-905235-1-110966821657-ev1"><path class="ev" d="M915.8,31 h7 l-3.5,6 z M919.3,37 V53"><title>THRUNNING at 251.25 ms, finding #3</title></path></a><a href="#fixed-scheduling-905235-3-110682819131-ev0"><path class="ev" d="M573.4,79 h7 l-3.5,6 z M576.9,85 V101"><title>THREADY at 140.85 ms, finding #4</title></path></a><a href="#fixed-scheduling-905235-3-110682819131-ev1"><path class="ev" d="M577.5,79 h7 l-3.5,6 z M581.0,85 V101"><title>THRUNNING at 142.19 ms, finding #4</title></path></a><a href="#fixed-scheduling-905235-3-110785606021-ev0"><path class="ev" d="M695.5,79 h7 l-3.5,6 z M699.0,85 V101"><title>THREADY at 180.22 ms, finding #5</title></path></a><a href="#fixed-scheduling-905235-3-110785606021-ev1"><path class="ev" d="M699.1,79 h7 l-3.5,6 z M702.6,85 V101"><title>THRUNNING at 181.38 ms, finding #5</title></path></a><a href="#fixed-scheduling-905235-3-110793296411-ev0"><path class="ev" d="M704.6,79 h7 l-3.5,6 z M708.1,85 V101"><title>THREADY at 183.16 ms, finding #6</title></path></a><a href="#fixed-scheduling-905235-3-110793296411-ev1"><path class="ev" d="M706.0,79 h7 l-3.5,6 z M709.5,85 V101"><title>THRUNNING at 183.61 ms, finding #6</title></path></a><a href="#fixed-scheduling-905235-1-110342456611-ev0"><path class="ev" d="M169.0,31 h7 l-3.5,6 z M172.5,37 V53"><title>THREADY at 10.49 ms, finding #7</title></path></a><a href="#fixed-scheduling-905235-1-110342456611-ev1"><path class="ev" d="M170.0,31 h7 l-3.5,6 z M173.5,37 V53"><title>THRUNNING at 10.81 ms, finding #7</title></path></a><a href="#fixed-scheduling-905235-1-110323614487-ev0"><path class="ev" d="M146.7,31 h7 l-3.5,6 z M150.2,37 V53"><title>THREADY at 3.28 ms, finding #8</title></path></a><a href="#fixed-scheduling-905235-1-110323614487-ev1"><path class="ev" d="M147.6,31 h7 l-3.5,6 z M151.1,37 V53"><title>THRUNNING at 3.59 ms, finding #8</title></path></a><a href="#fixed-scheduling-905235-1-110977395967-ev0"><path class="ev" d="M923.3,31 h7 l-3.5,6 z M926.8,37 V53"><title>THREADY at 253.67 ms, finding #9</title></path></a><a href="#fixed-scheduling-905235-1-110977395967-ev1"><path class="ev" d="M924.1,31 h7 l-3.5,6 z M927.6,37 V53"><title>THRUNNING at 253.93 ms, finding #9</title></path></a><a href="#fixed-scheduling-905235-1-110325961201-ev0"><path class="ev" d="M149.4,31 h7 l-3.5,6 z M152.9,37 V53"><title>THREADY at 4.17 ms, finding #10</title></path></a><a href="#fixed-scheduling-905235-1-110325961201-ev1"><path class="ev" d="M150.2,31 h7 l-3.5,6 z M153.7,37 V53"><title>THRUNNING at 4.42 ms, finding #10</title></path></a><a href="#fixed-scheduling-905235-3-110630707034-ev0"><path class="ev" d="M511.5,79 h7 l-3.5,6 z M515.0,85 V101"><title>THREADY at 120.89 ms, finding #11</title></path></a><a href="#fixed-scheduling-905235-3-110630707034-ev1"><path class="ev" d="M512.1,79 h7 l-3.5,6 z M515.6,85 V101"><title>THRUNNING at 121.09 ms, finding #11</title></path></a></svg>
+  <p class="legend"><span style="background:#2f8f46"></span>running
+  <span style="background:#e8a317"></span>ready, waiting for the CPU
+  <span style="background:#a9b4c0"></span>blocked (hover for the state)
+  <span class="bandkey"></span>finding, click to open
+  <span class="evkey"></span>evidence event, click for its trace line</p>
+  <h3 class="list">Findings for sched_latency, worst first</h3>
+<article class="finding critical" id="fixed-scheduling-905235-3-110950090937">
+  <header>
+    <span class="rank">#1</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">2.29 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 243.21 ms to
+  245.51 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The spinner thread, running with FIFO scheduling at priority 10, was ready to run for 2.29 ms before the scheduler dispatched it. During this delay, tid 1 of sched_latency, which uses Round Robin scheduling at the same priority 10, consumed 2.01 ms of CPU time. Because both threads share the same priority level, the FIFO thread had to wait for the Round Robin thread to yield the CPU or block.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of sched_latency</td><td>priority 10, RR</td><td class="num">2.01 ms</td></tr><tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">263.3 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">19.5 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If this delay is unacceptable, raise the priority of the spinner thread using pthread_setschedparam so that it preempts the Round Robin thread immediately when it becomes ready.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110950090937-ev0"><td class="num">243.21 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19d52408b9 CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110950090937-ev1"><td class="num">245.51 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19d57f6753 CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-905235-3-110733286765">
+  <header>
+    <span class="rank">#2</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">1.72 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 160.18 ms to
+  161.89 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The spinner thread, running at priority 10 with FIFO policy, was ready to run for 1.72 ms before the scheduler dispatched it. During this delay, the periodic thread, which has a higher priority of 20, occupied the CPU for 1.66 ms. In QNX, a higher-priority FIFO thread keeps the CPU until it blocks or yields, so the lower-priority spinner had to wait for periodic to finish its work.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>periodic</td><td>priority 20, FIFO</td><td class="num">1.66 ms</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">39.6 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">21.3 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the spinner thread has the tighter deadline, lower the priority of the periodic thread so it is below 10, or modify the periodic thread to block between chunks of work to allow the spinner to run.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110733286765-ev0"><td class="num">160.18 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19c837dd6d CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110733286765-ev1"><td class="num">161.89 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19c87c46f5 CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-905235-1-110966821657">
+  <header>
+    <span class="rank">#3</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">1.63 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 249.62 ms to
+  251.25 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (905235/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>The QNX scheduler delayed tid 1 of sched_latency for 1.63 ms because a higher priority system thread, tid 1 of devc-ser8250, was running on the CPU. This serial driver thread has a priority of 25, which preempts the subject thread at priority 10. The trace confirms the subject thread was ready but had to wait for the driver to finish its execution slice.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 25, RR</td><td class="num">1.37 ms</td></tr><tr><td>tid 2 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">134.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">119.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-1-110966821657-ev0"><td class="num">249.62 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x19d6235319 CPU:00 THREAD          :THREADY            pid:905235 tid:1 priority:10 policy:2</code></td></tr><tr id="fixed-scheduling-905235-1-110966821657-ev1"><td class="num">251.25 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x19d6643f0b CPU:00 THREAD          :THRUNNING          pid:905235 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-905235-3-110682819131">
+  <header>
+    <span class="rank">#4</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">1.34 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 140.85 ms to
+  142.19 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The spinner thread, running at priority 10 with FIFO policy, waited 1.34 ms for the CPU after becoming ready. During this interval, the periodic thread at priority 20 executed for 1.25 ms. Because QNX uses priority-based preemption, the higher-priority periodic thread retained the CPU until it blocked, preventing the lower-priority spinner from running.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>periodic</td><td>priority 20, FIFO</td><td class="num">1.25 ms</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">62.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">30.8 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the spinner thread has a tighter deadline, lower the priority of the periodic thread below that of the spinner using pthread_setschedparam. Alternatively, modify the periodic thread to block or yield between chunks of work to allow the spinner to execute.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110682819131-ev0"><td class="num">140.85 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19c535ca3b CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110682819131-ev1"><td class="num">142.19 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19c56b2ebd CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-905235-3-110785606021">
+  <header>
+    <span class="rank">#5</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">1.16 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 180.22 ms to
+  181.38 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The spinner thread, running at priority 10, waited 1.16 ms before the scheduler allowed it to run. During this delay, the periodic thread, which has a higher priority of 20, occupied the CPU for 1.08 ms. In QNX, a higher-priority FIFO thread continues to execute until it blocks, so the lower-priority spinner could not preempt it.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>periodic</td><td>priority 20, FIFO</td><td class="num">1.08 ms</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">46.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">31.8 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the spinner thread has the tighter deadline, lower the priority of the periodic thread below that of the spinner. Alternatively, modify the periodic thread to block between chunks of work to allow the spinner to execute.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110785606021-ev0"><td class="num">180.22 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19cb563185 CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110785606021-ev1"><td class="num">181.38 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19cb846231 CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-3-110793296411">
+  <header>
+    <span class="rank">#6</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">451.5 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 183.16 ms to
+  183.61 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>spinner (priority 10) was ready to run for 451.5 µs before the scheduler dispatched it. During that wait clock (0) (priority 21) ran for 197.2 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">197.2 µs</td></tr><tr><td>pf purge <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">196.4 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">44.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">13.0 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110793296411-ev0"><td class="num">183.16 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19cbcb8a1b CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110793296411-ev1"><td class="num">183.61 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19cbdd8767 CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-1-110342456611">
+  <header>
+    <span class="rank">#7</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">317.1 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 10.49 ms to
+  10.81 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (905235/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>tid 1 of sched_latency (priority 10) was ready to run for 317.1 µs before the scheduler dispatched it. During that wait periodic (priority 20) ran for 314.0 µs. A higher-priority thread keeps the CPU until it blocks, whatever its scheduling policy.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>periodic</td><td>priority 20, FIFO</td><td class="num">314.0 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">3.1 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the delayed thread has the tighter deadline, give the busy thread a lower priority than the delayed thread, or make it block between chunks of work.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-1-110342456611-ev0"><td class="num">10.49 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x19b0ec4523 CPU:00 THREAD          :THREADY            pid:905235 tid:1 priority:10 policy:2</code></td></tr><tr id="fixed-scheduling-905235-1-110342456611-ev1"><td class="num">10.81 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x19b0f8e6fd CPU:00 THREAD          :THRUNNING          pid:905235 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-1-110323614487">
+  <header>
+    <span class="rank">#8</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">313.7 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 3.28 ms to
+  3.59 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (905235/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>tid 1 of sched_latency (priority 10) was ready to run for 313.7 µs before the scheduler dispatched it. During that wait clock (0) (priority 21) ran for 235.4 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">235.4 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">47.3 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">31.1 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-1-110323614487-ev0"><td class="num">3.28 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x19afccc317 CPU:00 THREAD          :THREADY            pid:905235 tid:1 priority:10 policy:2</code></td></tr><tr id="fixed-scheduling-905235-1-110323614487-ev1"><td class="num">3.59 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x19afd94313 CPU:00 THREAD          :THRUNNING          pid:905235 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-1-110977395967">
+  <header>
+    <span class="rank">#9</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">255.1 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 253.67 ms to
+  253.93 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (905235/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>tid 1 of sched_latency (priority 10) was ready to run for 255.1 µs before the scheduler dispatched it. During that wait tid 1 of devc-ser8250 (priority 10) ran for 170.4 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">170.4 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">64.0 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">10.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">9.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-1-110977395967-ev0"><td class="num">253.67 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x19d6c4acff CPU:00 THREAD          :THREADY            pid:905235 tid:1 priority:10 policy:2</code></td></tr><tr id="fixed-scheduling-905235-1-110977395967-ev1"><td class="num">253.93 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x19d6ced6a9 CPU:00 THREAD          :THRUNNING          pid:905235 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-1-110325961201">
+  <header>
+    <span class="rank">#10</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">250.3 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 4.17 ms to
+  4.42 ms</p>
+  <ul class="threads"><li><b>tid 1 of sched_latency</b> (905235/1), delayed thread; priority 10, RR</li></ul>
+  <h4>What happened</h4>
+  <p>tid 1 of sched_latency (priority 10) was ready to run for 250.3 µs before the scheduler dispatched it. During that wait proc_pool_thread (priority 10) ran for 210.1 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">210.1 µs</td></tr><tr><td>tid 1 of tracelogger <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">36.2 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">3.9 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-1-110325961201-ev0"><td class="num">4.17 ms</td><td>tid 1 of sched_latency</td><td>THREADY</td><td><code>t:0x19aff091f1 CPU:00 THREAD          :THREADY            pid:905235 tid:1 priority:10 policy:2</code></td></tr><tr id="fixed-scheduling-905235-1-110325961201-ev1"><td class="num">4.42 ms</td><td>tid 1 of sched_latency</td><td>THRUNNING</td><td><code>t:0x19affa8a61 CPU:00 THREAD          :THRUNNING          pid:905235 tid:1 priority:10 policy:2</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-905235-3-110630707034">
+  <header>
+    <span class="rank">#11</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">204.4 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 120.89 ms to
+  121.09 ms</p>
+  <ul class="threads"><li><b>spinner</b> (905235/3), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>spinner (priority 10) was ready to run for 204.4 µs before the scheduler dispatched it. During that wait clock_cpu_0 (priority 254) ran for 186.7 µs. That is a system thread outside sched_latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">186.7 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">17.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-905235-3-110630707034-ev0"><td class="num">120.89 ms</td><td>spinner</td><td>THREADY</td><td><code>t:0x19c21a9f5a CPU:00 THREAD          :THREADY            pid:905235 tid:3 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-905235-3-110630707034-ev1"><td class="num">121.09 ms</td><td>spinner</td><td>THRUNNING</td><td><code>t:0x19c222c406 CPU:00 THREAD          :THRUNNING          pid:905235 tid:3 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+  
+<details class="other">
+  <summary>87 findings outside
+  sched_latency</summary>
+  <p>The detectors scan the whole system. These findings are in other processes
+  (kernel, drivers, services) or happened before sched_latency started.
+  The longest ten:</p>
+  <table><tr><th>Type</th><th>Thread</th><th>Duration</th></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">67.48 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (892944/3)</td><td class="num">49.87 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">43.78 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">15.75 ms</td></tr><tr><td>scheduling latency</td><td>tid 1 of sleep (892947/1)</td><td class="num">13.37 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (892944/3)</td><td class="num">10.85 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">4.39 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.87 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.86 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.05 ms</td></tr></table>
+</details>
+</section>
+</main></body></html>

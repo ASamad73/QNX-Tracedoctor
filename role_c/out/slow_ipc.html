@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace Doctor: slow_ipc</title><style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f6f7f9;color:#1d232b}
+main{max-width:1020px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px}h2{margin-top:32px;border-bottom:1px solid #d5dbe1;padding-bottom:4px}
+.meta,.legend,.source,.note{color:#5b6672;font-size:13px}
+.timeline{width:100%;background:#fff;border:1px solid #d5dbe1;border-radius:6px}
+.timeline .grid{stroke:#e6eaee}.timeline .tick{font-size:10px;fill:#5b6672;text-anchor:middle}
+.timeline .lane{font-size:12px;text-anchor:end;fill:#1d232b}
+.timeline .band{fill:#d6336c;fill-opacity:.12;stroke:#d6336c;stroke-width:1.5}
+.timeline a:hover .band{fill-opacity:.3}
+.timeline .ev{fill:#1d232b;stroke:#1d232b;stroke-width:1.2}
+.timeline a:hover .ev{fill:#d6336c;stroke:#d6336c}
+.legend span{display:inline-block;width:12px;height:10px;margin:0 4px 0 12px;vertical-align:middle}
+.legend .bandkey{background:#d6336c1f;border:1.5px solid #d6336c}
+.legend .evkey{width:2px;height:13px;background:#1d232b}
+.warn{background:#fff4e5;border:1px solid #f0b37e;border-radius:6px;padding:6px 12px;margin:12px 0}
+.warn p{margin:2px 0}
+.finding{background:#fff;border:1px solid #d5dbe1;border-left:5px solid #a9b4c0;
+border-radius:6px;padding:12px 16px;margin:14px 0}
+.finding:target{box-shadow:0 0 0 2px #d6336c80}
+.finding.critical{border-left-color:#c92a2a}.finding.high{border-left-color:#e8590c}
+.finding header{display:flex;gap:10px;align-items:baseline}
+.finding h3{margin:0;font-size:17px}.finding h4{margin:10px 0 2px;font-size:14px}
+.finding p{margin:4px 0}.rank{color:#5b6672}
+.badge{font-size:12px;text-transform:uppercase;color:#fff;background:#5b6672;padding:1px 6px;border-radius:3px}
+.critical .badge{background:#c92a2a}.high .badge{background:#e8590c}
+.duration{margin-left:auto;font-weight:600}
+.threads{margin:4px 0;padding-left:20px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+td,th{border:1px solid #e1e5ea;padding:3px 6px;text-align:left;vertical-align:top}
+td.num{text-align:right;white-space:nowrap}code{font-size:12px;white-space:pre-wrap}
+table.cpu{width:auto;min-width:55%}
+.sys{font-size:11px;color:#5b6672;border:1px solid #c3cad2;border-radius:3px;padding:0 4px;margin-left:4px}
+tr:target td{background:#fff3bf}
+.clean{background:#e6f4ea;border:1px solid #9fd3ad;padding:10px;border-radius:6px}
+details{margin-top:8px}summary{cursor:pointer;color:#33508a}a{color:#33508a}
+</style></head>
+<body><main>
+<h1>Trace Doctor report: slow_ipc</h1>
+<p class="meta">Rule-based detectors found these problems in QNX kernel traces.
+Explanations are written from each finding plus facts measured in the trace, such
+as thread names, priorities and which threads ran. When an LLM writes them, it
+rewrites the rule-based explanation from those facts, keeping its cause and fix,
+and never sees raw trace lines. Timings come from a QNX guest
+under QEMU and will differ on real hardware.</p>
+
+<section class="compare">
+  <h2>Before and after the fix</h2>
+  <table><tr><th>Finding type</th><th>Thread</th><th>Buggy run</th><th>Fixed run</th></tr>
+  <tr><td>slow server reply</td><td>client</td><td><a href="#buggy-slow-server-1">1 (worst 50.94 ms)</a></td><td>none</td></tr><tr><td>scheduling latency</td><td>worker</td><td>none</td><td><a href="#fixed-scheduling-978963-2-105859267840">4 (worst 5.68 ms)</a></td></tr><tr><td>scheduling latency</td><td>client</td><td><a href="#buggy-scheduling-708627-1-70816179162">2 (worst 829.0 µs)</a></td><td><a href="#fixed-scheduling-978963-1-105857505368">3 (worst 901.1 µs)</a></td></tr><tr><td>scheduling latency</td><td>server</td><td><a href="#buggy-scheduling-708627-2-70819026840">2 (worst 738.7 µs)</a></td><td>none</td></tr></table>
+  <p class="meta">Only findings that involve slow_ipc are counted,
+  matched by type and by the thread each finding is about. A count links to the
+  worst finding in that row. Both timelines use the same scale.</p>
+</section>
+<section class="run">
+  <h2>Buggy run: slow_ipc-buggy-1.txt</h2>
+  
+  <p class="meta">QNX 8.0.0, 1 CPU,
+  captured Sun Nov 22 19:57:55 2026. 8086 events.
+  Process slow_ipc (pid
+  708627) ran for 65.72 ms
+  from its exec to its last event. Times below count from the exec.</p>
+  <p class="summary">5 findings for slow_ipc. Worst: <a href="#buggy-slow-server-1">slow server reply, critical, 50.94 ms</a>; <a href="#buggy-scheduling-708627-1-70816179162">scheduling latency, critical, 829.0 µs</a>. Priority inversion was not checked: the detector needs a metadata file that matches this trace.</p>
+  <svg viewBox="0 0 990 88" class="timeline" role="img" aria-label="Thread states over time"><line x1="140.0" y1="16" x2="140.0" y2="84" class="grid"/><text x="140.0" y="12" class="tick">0.0 µs</text><line x1="257.9" y1="16" x2="257.9" y2="84" class="grid"/><text x="257.9" y="12" class="tick">10.00 ms</text><line x1="375.8" y1="16" x2="375.8" y2="84" class="grid"/><text x="375.8" y="12" class="tick">20.00 ms</text><line x1="493.8" y1="16" x2="493.8" y2="84" class="grid"/><text x="493.8" y="12" class="tick">30.00 ms</text><line x1="611.7" y1="16" x2="611.7" y2="84" class="grid"/><text x="611.7" y="12" class="tick">40.00 ms</text><line x1="729.6" y1="16" x2="729.6" y2="84" class="grid"/><text x="729.6" y="12" class="tick">50.00 ms</text><line x1="847.5" y1="16" x2="847.5" y2="84" class="grid"/><text x="847.5" y="12" class="tick">60.00 ms</text><text x="132" y="49" class="lane">client<title>client</title></text><rect x="140.3" y="37" width="0.4" height="16" fill="#e8a317"><title>client READY 31.2 µs</title></rect><rect x="140.6" y="37" width="17.5" height="16" fill="#2f8f46"><title>client RUNNING 1.48 ms</title></rect><rect x="158.1" y="37" width="0.4" height="16" fill="#e8a317"><title>client READY 37.8 µs</title></rect><rect x="158.5" y="37" width="0.7" height="16" fill="#2f8f46"><title>client RUNNING 59.8 µs</title></rect><rect x="159.2" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 36.9 µs</title></rect><rect x="159.8" y="37" width="5.2" height="16" fill="#2f8f46"><title>client RUNNING 443.3 µs</title></rect><rect x="165.2" y="37" width="1.7" height="16" fill="#2f8f46"><title>client RUNNING 142.1 µs</title></rect><rect x="166.8" y="37" width="0.9" height="16" fill="#a9b4c0"><title>client REPLY 74.2 µs</title></rect><rect x="167.8" y="37" width="3.6" height="16" fill="#2f8f46"><title>client RUNNING 304.9 µs</title></rect><rect x="171.4" y="37" width="0.3" height="16" fill="#e8a317"><title>client READY 22.6 µs</title></rect><rect x="171.6" y="37" width="6.4" height="16" fill="#2f8f46"><title>client RUNNING 541.2 µs</title></rect><rect x="178.0" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 36.3 µs</title></rect><rect x="178.5" y="37" width="1.9" height="16" fill="#2f8f46"><title>client RUNNING 159.2 µs</title></rect><rect x="180.7" y="37" width="0.7" height="16" fill="#2f8f46"><title>client RUNNING 56.7 µs</title></rect><rect x="181.4" y="37" width="0.8" height="16" fill="#a9b4c0"><title>client REPLY 64.4 µs</title></rect><rect x="182.2" y="37" width="1.6" height="16" fill="#2f8f46"><title>client RUNNING 135.8 µs</title></rect><rect x="183.9" y="37" width="0.8" height="16" fill="#e8a317"><title>client READY 68.5 µs</title></rect><rect x="184.7" y="37" width="2.3" height="16" fill="#2f8f46"><title>client RUNNING 191.0 µs</title></rect><rect x="187.2" y="37" width="2.2" height="16" fill="#e8a317"><title>client READY 190.2 µs</title></rect><rect x="189.4" y="37" width="0.6" height="16" fill="#2f8f46"><title>client RUNNING 50.0 µs</title></rect><rect x="190.2" y="37" width="0.3" height="16" fill="#e8a317"><title>client READY 26.5 µs</title></rect><rect x="190.5" y="37" width="1.0" height="16" fill="#2f8f46"><title>client RUNNING 80.8 µs</title></rect><rect x="191.4" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 24.1 µs</title></rect><rect x="191.8" y="37" width="0.8" height="16" fill="#2f8f46"><title>client RUNNING 70.4 µs</title></rect><rect x="192.6" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 47.7 µs</title></rect><rect x="193.2" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 44.4 µs</title></rect><rect x="193.7" y="37" width="0.5" height="16" fill="#a9b4c0"><title>client REPLY 45.0 µs</title></rect><rect x="194.3" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 29.4 µs</title></rect><rect x="194.7" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 25.5 µs</title></rect><rect x="195.0" y="37" width="1.3" height="16" fill="#2f8f46"><title>client RUNNING 113.7 µs</title></rect><rect x="196.3" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 50.5 µs</title></rect><rect x="197.0" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 25.1 µs</title></rect><rect x="197.3" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 23.7 µs</title></rect><rect x="197.7" y="37" width="1.5" height="16" fill="#2f8f46"><title>client RUNNING 129.0 µs</title></rect><rect x="199.4" y="37" width="2.8" height="16" fill="#2f8f46"><title>client RUNNING 238.6 µs</title></rect><rect x="202.2" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 26.8 µs</title></rect><rect x="202.7" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 19.9 µs</title></rect><rect x="203.0" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 39.6 µs</title></rect><rect x="203.8" y="37" width="0.5" height="16" fill="#a9b4c0"><title>client REPLY 40.4 µs</title></rect><rect x="205.2" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 27.3 µs</title></rect><rect x="205.6" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 26.2 µs</title></rect><rect x="206.1" y="37" width="0.5" height="16" fill="#a9b4c0"><title>client REPLY 39.9 µs</title></rect><rect x="207.0" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 34.7 µs</title></rect><rect x="207.5" y="37" width="0.6" height="16" fill="#e8a317"><title>client READY 48.4 µs</title></rect><rect x="208.1" y="37" width="13.8" height="16" fill="#2f8f46"><title>client RUNNING 1.17 ms</title></rect><rect x="221.8" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 22.8 µs</title></rect><rect x="222.1" y="37" width="0.4" height="16" fill="#e8a317"><title>client READY 34.5 µs</title></rect><rect x="222.5" y="37" width="7.0" height="16" fill="#2f8f46"><title>client RUNNING 596.1 µs</title></rect><rect x="229.5" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 35.7 µs</title></rect><rect x="230.1" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 41.2 µs</title></rect><rect x="230.5" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 22.8 µs</title></rect><rect x="231.0" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 22.8 µs</title></rect><rect x="231.5" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 20.9 µs</title></rect><rect x="231.8" y="37" width="10.1" height="16" fill="#2f8f46"><title>client RUNNING 857.4 µs</title></rect><rect x="242.2" y="37" width="11.7" height="16" fill="#2f8f46"><title>client RUNNING 994.6 µs</title></rect><rect x="253.9" y="37" width="1.3" height="16" fill="#a9b4c0"><title>client REPLY 106.9 µs</title></rect><rect x="255.3" y="37" width="0.9" height="16" fill="#2f8f46"><title>client RUNNING 78.6 µs</title></rect><rect x="256.2" y="37" width="0.8" height="16" fill="#e8a317"><title>client READY 64.7 µs</title></rect><rect x="257.0" y="37" width="1.3" height="16" fill="#2f8f46"><title>client RUNNING 109.5 µs</title></rect><rect x="258.3" y="37" width="1.7" height="16" fill="#2f8f46"><title>client RUNNING 147.6 µs</title></rect><rect x="260.0" y="37" width="600.7" height="16" fill="#a9b4c0"><title>client REPLY 50.94 ms</title></rect><rect x="860.7" y="37" width="9.8" height="16" fill="#e8a317"><title>client READY 829.0 µs</title></rect><rect x="870.4" y="37" width="1.8" height="16" fill="#2f8f46"><title>client RUNNING 156.6 µs</title></rect><rect x="872.3" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client JOIN 27.0 µs</title></rect><rect x="872.6" y="37" width="0.4" height="16" fill="#e8a317"><title>client READY 31.3 µs</title></rect><rect x="873.0" y="37" width="8.1" height="16" fill="#2f8f46"><title>client RUNNING 686.4 µs</title></rect><rect x="881.1" y="37" width="1.0" height="16" fill="#a9b4c0"><title>client REPLY 82.1 µs</title></rect><rect x="882.0" y="37" width="0.5" height="16" fill="#e8a317"><title>client READY 39.0 µs</title></rect><rect x="882.5" y="37" width="10.4" height="16" fill="#2f8f46"><title>client RUNNING 883.1 µs</title></rect><rect x="892.9" y="37" width="2.2" height="16" fill="#a9b4c0"><title>client REPLY 190.5 µs</title></rect><rect x="895.2" y="37" width="3.9" height="16" fill="#e8a317"><title>client READY 330.0 µs</title></rect><rect x="899.0" y="37" width="7.7" height="16" fill="#2f8f46"><title>client RUNNING 651.2 µs</title></rect><rect x="907.6" y="37" width="0.7" height="16" fill="#a9b4c0"><title>client REPLY 56.1 µs</title></rect><rect x="908.5" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 36.2 µs</title></rect><rect x="909.2" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 21.5 µs</title></rect><rect x="909.6" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 28.6 µs</title></rect><rect x="910.0" y="37" width="2.0" height="16" fill="#a9b4c0"><title>client REPLY 166.6 µs</title></rect><rect x="911.9" y="37" width="1.9" height="16" fill="#e8a317"><title>client READY 163.0 µs</title></rect><rect x="913.8" y="37" width="1.1" height="16" fill="#2f8f46"><title>client RUNNING 92.8 µs</title></rect><text x="132" y="73" class="lane">server<title>server</title></text><rect x="256.2" y="61" width="0.7" height="16" fill="#2f8f46"><title>server RUNNING 62.7 µs</title></rect><rect x="257.0" y="61" width="3.0" height="16" fill="#a9b4c0"><title>server RECEIVE 258.4 µs</title></rect><rect x="260.0" y="61" width="88.9" height="16" fill="#2f8f46"><title>server RUNNING 7.54 ms</title></rect><rect x="348.9" y="61" width="0.5" height="16" fill="#e8a317"><title>server READY 40.9 µs</title></rect><rect x="349.4" y="61" width="422.3" height="16" fill="#2f8f46"><title>server RUNNING 35.81 ms</title></rect><rect x="771.7" y="61" width="6.1" height="16" fill="#e8a317"><title>server READY 518.2 µs</title></rect><rect x="777.8" y="61" width="57.2" height="16" fill="#2f8f46"><title>server RUNNING 4.85 ms</title></rect><rect x="835.0" y="61" width="0.4" height="16" fill="#e8a317"><title>server READY 30.0 µs</title></rect><rect x="835.4" y="61" width="33.1" height="16" fill="#2f8f46"><title>server RUNNING 2.81 ms</title></rect><rect x="868.5" y="61" width="1.8" height="16" fill="#a9b4c0"><title>server REPLY 149.1 µs</title></rect><rect x="870.2" y="61" width="2.1" height="16" fill="#e8a317"><title>server READY 174.9 µs</title></rect><rect x="873.5" y="61" width="8.7" height="16" fill="#e8a317"><title>server READY 738.7 µs</title></rect><rect x="882.2" y="61" width="0.2" height="16" fill="#2f8f46"><title>server RUNNING 17.7 µs</title></rect><a href="#buggy-slow-server-1"><rect x="260.0" y="35" width="600.7" height="44" class="band"><title>#1 Slow server response, 50.94 ms</title></rect></a><a href="#buggy-scheduling-708627-1-70816179162"><rect x="860.7" y="35" width="9.8" height="20" class="band"><title>#2 Excessive scheduling latency, 829.0 µs</title></rect></a><a href="#buggy-scheduling-708627-2-70819026840"><rect x="873.5" y="59" width="8.7" height="20" class="band"><title>#3 Excessive scheduling latency, 738.7 µs</title></rect></a><a href="#buggy-scheduling-708627-2-70796486208"><rect x="771.7" y="59" width="6.1" height="20" class="band"><title>#4 Excessive scheduling latency, 518.2 µs</title></rect></a><a href="#buggy-scheduling-708627-1-70823811258"><rect x="895.2" y="35" width="3.9" height="20" class="band"><title>#5 Excessive scheduling latency, 330.0 µs</title></rect></a><a href="#buggy-slow-server-1-ev0"><path class="ev" d="M256.5,31 h7 l-3.5,6 z M260.0,37 V53"><title>SND_MESSAGE at 10.17 ms, finding #1</title></path></a><a href="#buggy-slow-server-1-ev1"><path class="ev" d="M256.5,55 h7 l-3.5,6 z M260.0,61 V77"><title>REC_MESSAGE at 10.18 ms, finding #1</title></path></a><a href="#buggy-slow-server-1-ev2"><path class="ev" d="M856.4,55 h7 l-3.5,6 z M859.9,61 V77"><title>MSG_REPLYV/15 at 61.05 ms, finding #1</title></path></a><a href="#buggy-slow-server-1-ev3"><path class="ev" d="M256.5,31 h7 l-3.5,6 z M260.0,37 V53"><title>THREPLY at 10.18 ms, finding #1</title></path></a><a href="#buggy-slow-server-1-ev4"><path class="ev" d="M857.2,31 h7 l-3.5,6 z M860.7,37 V53"><title>THREADY at 61.11 ms, finding #1</title></path></a><a href="#buggy-scheduling-708627-1-70816179162-ev0"><path class="ev" d="M857.2,31 h7 l-3.5,6 z M860.7,37 V53"><title>THREADY at 61.11 ms, finding #2</title></path></a><a href="#buggy-scheduling-708627-1-70816179162-ev1"><path class="ev" d="M866.9,31 h7 l-3.5,6 z M870.4,37 V53"><title>THRUNNING at 61.94 ms, finding #2</title></path></a><a href="#buggy-scheduling-708627-2-70819026840-ev0"><path class="ev" d="M870.0,55 h7 l-3.5,6 z M873.5,61 V77"><title>THREADY at 62.20 ms, finding #3</title></path></a><a href="#buggy-scheduling-708627-2-70819026840-ev1"><path class="ev" d="M878.7,55 h7 l-3.5,6 z M882.2,61 V77"><title>THRUNNING at 62.94 ms, finding #3</title></path></a><a href="#buggy-scheduling-708627-2-70796486208-ev0"><path class="ev" d="M768.2,55 h7 l-3.5,6 z M771.7,61 V77"><title>THREADY at 53.57 ms, finding #4</title></path></a><a href="#buggy-scheduling-708627-2-70796486208-ev1"><path class="ev" d="M774.3,55 h7 l-3.5,6 z M777.8,61 V77"><title>THRUNNING at 54.08 ms, finding #4</title></path></a><a href="#buggy-scheduling-708627-1-70823811258-ev0"><path class="ev" d="M891.7,31 h7 l-3.5,6 z M895.2,37 V53"><title>THREADY at 64.04 ms, finding #5</title></path></a><a href="#buggy-scheduling-708627-1-70823811258-ev1"><path class="ev" d="M895.5,31 h7 l-3.5,6 z M899.0,37 V53"><title>THRUNNING at 64.37 ms, finding #5</title></path></a></svg>
+  <p class="legend"><span style="background:#2f8f46"></span>running
+  <span style="background:#e8a317"></span>ready, waiting for the CPU
+  <span style="background:#a9b4c0"></span>blocked (hover for the state)
+  <span class="bandkey"></span>finding, click to open
+  <span class="evkey"></span>evidence event, click for its trace line</p>
+  <h3 class="list">Findings for slow_ipc, worst first</h3>
+<article class="finding critical" id="buggy-slow-server-1">
+  <header>
+    <span class="rank">#1</span>
+    <h3>Slow server response</h3>
+    <span class="badge">critical</span>
+    <span class="duration">50.94 ms</span>
+  </header>
+  <p class="meta">slow server reply, confidence medium,
+  from 10.18 ms to
+  61.11 ms</p>
+  <ul class="threads"><li><b>client</b> (708627/1), client; priority 20, FIFO</li><li><b>server</b> (708627/2), server; priority 20, down from 25, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The client thread sent a message to the server thread and remained blocked for 50.94 ms while waiting for a response. The server thread, which was running at the client&#x27;s priority of 20 due to the incoming message, spent 50.87 ms processing the request before sending its reply. This indicates the server performed significant work directly within its message handling loop rather than delegating it.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>server</td><td>priority 20, down from 25, FIFO</td><td class="num">50.35 ms</td></tr><tr><td>pf purge <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">241.7 µs</td></tr><tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">194.1 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">49.3 µs</td></tr></table><p class="meta">The server took 50.87 ms from receiving the message to replying.</p>
+  <h4>Suggested fix</h4>
+  <p>Move the expensive processing out of the server&#x27;s message-handling path into a separate worker thread. Send the reply to the client as soon as the request is accepted or the required data is ready, keeping the time between MsgReceive() and MsgReply() short.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 5 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-slow-server-1-ev0"><td class="num">10.17 ms</td><td>client</td><td>SND_MESSAGE</td><td><code>t:0x10750cfa12 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:708627</code></td></tr><tr id="buggy-slow-server-1-ev1"><td class="num">10.18 ms</td><td>server</td><td>REC_MESSAGE</td><td><code>t:0x10750d433a CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:708627</code></td></tr><tr id="buggy-slow-server-1-ev2"><td class="num">61.05 ms</td><td>server</td><td>MSG_REPLYV/15</td><td><code>t:0x107cf699b2 CPU:00 KER_CALL        :MSG_REPLYV/15
+rcvid:0x00000001
+sparts:1
+status:0x0000000000000000
+smsg[0]:&quot;*&quot; (0x0000002a 0x00000000 0x00000000)</code></td></tr><tr id="buggy-slow-server-1-ev3"><td class="num">10.18 ms</td><td>client</td><td>THREPLY</td><td><code>t:0x10750d2734 CPU:00 THREAD          :THREPLY            pid:708627 tid:1 priority:20 policy:1</code></td></tr><tr id="buggy-slow-server-1-ev4"><td class="num">61.11 ms</td><td>client</td><td>THREADY</td><td><code>t:0x107cf923da CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="buggy-scheduling-708627-1-70816179162">
+  <header>
+    <span class="rank">#2</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">829.0 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 61.11 ms to
+  61.94 ms</p>
+  <ul class="threads"><li><b>client</b> (708627/1), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The client thread at priority 20 waited 829.0 µs to run because the server thread was already using the CPU. The server ran for 662.6 µs at priority 20, which is lower than its base priority of 25 because QNX servers run at the priority of the message they are processing. Since both threads had the same priority, the FIFO policy allowed the server to keep the CPU until it blocked or yielded.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>server</td><td>priority 20, down from 25, FIFO</td><td class="num">662.6 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 20, RR</td><td class="num">159.6 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">6.8 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>Reduce the time spent between MsgReceive() and MsgReply() in the server code. If the work is long, move it to a separate worker thread so the server can return its reply quickly.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-708627-1-70816179162-ev0"><td class="num">61.11 ms</td><td>client</td><td>THREADY</td><td><code>t:0x107cf923da CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-708627-1-70816179162-ev1"><td class="num">61.94 ms</td><td>client</td><td>THRUNNING</td><td><code>t:0x107d1a2504 CPU:00 THREAD          :THRUNNING          pid:708627 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="buggy-scheduling-708627-2-70819026840">
+  <header>
+    <span class="rank">#3</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">738.7 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 62.20 ms to
+  62.94 ms</p>
+  <ul class="threads"><li><b>server</b> (708627/2), delayed thread; priority 20, down from 25, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The server thread in process slow_ipc was ready to run for 738.7 µs before the scheduler dispatched it. During this delay, the client thread ran for 638.8 µs. The server thread is running at priority 20, which is lower than its base priority of 25, because QNX servers run at the priority of the message they are currently processing.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>client</td><td>priority 20, FIFO</td><td class="num">638.8 µs</td></tr><tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 20, RR</td><td class="num">95.8 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">4.0 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>Because the priority is determined by the incoming message, changing the thread&#x27;s own priority will not resolve the wait. Keep the work performed between MsgReceive() and MsgReply() as short as possible, or move the heavy processing to a separate worker thread.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-708627-2-70819026840-ev0"><td class="num">62.20 ms</td><td>server</td><td>THREADY</td><td><code>t:0x107d249798 CPU:00 THREAD          :THREADY            pid:708627 tid:2 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-708627-2-70819026840-ev1"><td class="num">62.94 ms</td><td>server</td><td>THRUNNING</td><td><code>t:0x107d4200b0 CPU:00 THREAD          :THRUNNING          pid:708627 tid:2 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-708627-2-70796486208">
+  <header>
+    <span class="rank">#4</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">518.2 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 53.57 ms to
+  54.08 ms</p>
+  <ul class="threads"><li><b>server</b> (708627/2), delayed thread; priority 20, down from 25, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The server thread in process slow_ipc was ready to run for 518.2 µs before the scheduler dispatched it. During this interval, the system thread pf purge ran for 241.7 µs at priority 21, which is higher than the server&#x27;s current priority of 20. The server&#x27;s priority was 20 because it was executing a message handler, which is standard QNX behavior for server threads.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>pf purge <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">241.7 µs</td></tr><tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">194.1 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">64.8 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">17.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-708627-2-70796486208-ev0"><td class="num">53.57 ms</td><td>server</td><td>THREADY</td><td><code>t:0x107bcca640 CPU:00 THREAD          :THREADY            pid:708627 tid:2 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-708627-2-70796486208-ev1"><td class="num">54.08 ms</td><td>server</td><td>THRUNNING</td><td><code>t:0x107be147ce CPU:00 THREAD          :THRUNNING          pid:708627 tid:2 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="buggy-scheduling-708627-1-70823811258">
+  <header>
+    <span class="rank">#5</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">330.0 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 64.04 ms to
+  64.37 ms</p>
+  <ul class="threads"><li><b>client</b> (708627/1), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The client thread in process slow_ipc was ready to run for 330.0 microseconds before the scheduler dispatched it. During this delay, the system thread tid 1 of devc-ser8250, which runs at a higher priority of 25, occupied the CPU for 265.9 microseconds. Because the client thread has a lower priority of 20, it had to wait for the higher-priority system thread to finish its time slice or block.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 25, RR</td><td class="num">265.9 µs</td></tr><tr><td>tid 2 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">23.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">40.1 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="buggy-scheduling-708627-1-70823811258-ev0"><td class="num">64.04 ms</td><td>client</td><td>THREADY</td><td><code>t:0x107d6d98ba CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1</code></td></tr><tr id="buggy-scheduling-708627-1-70823811258-ev1"><td class="num">64.37 ms</td><td>client</td><td>THRUNNING</td><td><code>t:0x107d7abbe8 CPU:00 THREAD          :THRUNNING          pid:708627 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+  
+<details class="other">
+  <summary>111 findings outside
+  slow_ipc</summary>
+  <p>The detectors scan the whole system. These findings are in other processes
+  (kernel, drivers, services) or happened before slow_ipc started.
+  The longest ten:</p>
+  <table><tr><th>Type</th><th>Thread</th><th>Duration</th></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">96.09 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (696336/3)</td><td class="num">42.32 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">25.43 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">21.15 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (696336/3)</td><td class="num">16.82 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (696336/3)</td><td class="num">14.85 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.16 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.14 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.01 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">3.00 ms</td></tr></table>
+</details>
+</section>
+<section class="run">
+  <h2>Fixed run: slow_ipc-fixed-1.txt</h2>
+  
+  <p class="meta">QNX 8.0.0, 1 CPU,
+  captured Sun Nov 22 19:58:09 2026. 8075 events.
+  Process slow_ipc (pid
+  978963) ran for 69.54 ms
+  from its exec to its last event. Times below count from the exec.</p>
+  <p class="summary">7 findings for slow_ipc. Worst: <a href="#fixed-scheduling-978963-2-105859267840">scheduling latency, critical, 5.68 ms</a>. Priority inversion was not checked: the detector needs a metadata file that matches this trace.</p>
+  <svg viewBox="0 0 990 112" class="timeline" role="img" aria-label="Thread states over time"><line x1="140.0" y1="16" x2="140.0" y2="108" class="grid"/><text x="140.0" y="12" class="tick">0.0 µs</text><line x1="257.9" y1="16" x2="257.9" y2="108" class="grid"/><text x="257.9" y="12" class="tick">10.00 ms</text><line x1="375.8" y1="16" x2="375.8" y2="108" class="grid"/><text x="375.8" y="12" class="tick">20.00 ms</text><line x1="493.8" y1="16" x2="493.8" y2="108" class="grid"/><text x="493.8" y="12" class="tick">30.00 ms</text><line x1="611.7" y1="16" x2="611.7" y2="108" class="grid"/><text x="611.7" y="12" class="tick">40.00 ms</text><line x1="729.6" y1="16" x2="729.6" y2="108" class="grid"/><text x="729.6" y="12" class="tick">50.00 ms</text><line x1="847.5" y1="16" x2="847.5" y2="108" class="grid"/><text x="847.5" y="12" class="tick">60.00 ms</text><text x="132" y="49" class="lane">client<title>client</title></text><rect x="140.2" y="37" width="0.3" height="16" fill="#e8a317"><title>client READY 28.4 µs</title></rect><rect x="140.6" y="37" width="17.9" height="16" fill="#2f8f46"><title>client RUNNING 1.52 ms</title></rect><rect x="158.4" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 17.8 µs</title></rect><rect x="158.7" y="37" width="5.1" height="16" fill="#2f8f46"><title>client RUNNING 435.1 µs</title></rect><rect x="164.0" y="37" width="1.7" height="16" fill="#2f8f46"><title>client RUNNING 146.3 µs</title></rect><rect x="165.7" y="37" width="0.7" height="16" fill="#a9b4c0"><title>client REPLY 56.6 µs</title></rect><rect x="166.5" y="37" width="9.4" height="16" fill="#2f8f46"><title>client RUNNING 795.7 µs</title></rect><rect x="175.8" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 28.5 µs</title></rect><rect x="176.2" y="37" width="2.0" height="16" fill="#2f8f46"><title>client RUNNING 166.2 µs</title></rect><rect x="178.4" y="37" width="0.7" height="16" fill="#e8a317"><title>client READY 63.1 µs</title></rect><rect x="179.1" y="37" width="0.9" height="16" fill="#2f8f46"><title>client RUNNING 80.0 µs</title></rect><rect x="180.0" y="37" width="0.9" height="16" fill="#a9b4c0"><title>client REPLY 78.9 µs</title></rect><rect x="181.0" y="37" width="0.4" height="16" fill="#e8a317"><title>client READY 33.9 µs</title></rect><rect x="181.4" y="37" width="1.8" height="16" fill="#2f8f46"><title>client RUNNING 156.6 µs</title></rect><rect x="183.2" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 17.5 µs</title></rect><rect x="183.6" y="37" width="2.1" height="16" fill="#2f8f46"><title>client RUNNING 174.6 µs</title></rect><rect x="185.8" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 33.1 µs</title></rect><rect x="186.3" y="37" width="0.9" height="16" fill="#2f8f46"><title>client RUNNING 73.3 µs</title></rect><rect x="187.2" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 24.3 µs</title></rect><rect x="187.5" y="37" width="0.8" height="16" fill="#2f8f46"><title>client RUNNING 71.1 µs</title></rect><rect x="188.3" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 49.8 µs</title></rect><rect x="189.0" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 45.7 µs</title></rect><rect x="189.5" y="37" width="0.5" height="16" fill="#a9b4c0"><title>client REPLY 46.3 µs</title></rect><rect x="190.1" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 30.7 µs</title></rect><rect x="190.5" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 27.3 µs</title></rect><rect x="190.8" y="37" width="1.4" height="16" fill="#2f8f46"><title>client RUNNING 119.8 µs</title></rect><rect x="192.2" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 50.6 µs</title></rect><rect x="192.9" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 36.3 µs</title></rect><rect x="193.4" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 23.4 µs</title></rect><rect x="193.7" y="37" width="1.5" height="16" fill="#2f8f46"><title>client RUNNING 128.4 µs</title></rect><rect x="195.5" y="37" width="3.2" height="16" fill="#2f8f46"><title>client RUNNING 268.5 µs</title></rect><rect x="198.6" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 35.7 µs</title></rect><rect x="199.1" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 22.8 µs</title></rect><rect x="199.4" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 26.5 µs</title></rect><rect x="199.7" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 29.1 µs</title></rect><rect x="200.4" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 49.9 µs</title></rect><rect x="202.1" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 32.7 µs</title></rect><rect x="202.6" y="37" width="0.4" height="16" fill="#a9b4c0"><title>client REPLY 31.7 µs</title></rect><rect x="203.1" y="37" width="0.5" height="16" fill="#a9b4c0"><title>client REPLY 43.0 µs</title></rect><rect x="203.9" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 17.1 µs</title></rect><rect x="204.1" y="37" width="0.8" height="16" fill="#e8a317"><title>client READY 64.9 µs</title></rect><rect x="204.9" y="37" width="0.6" height="16" fill="#2f8f46"><title>client RUNNING 51.5 µs</title></rect><rect x="205.5" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 20.4 µs</title></rect><rect x="205.7" y="37" width="2.2" height="16" fill="#e8a317"><title>client READY 183.0 µs</title></rect><rect x="207.9" y="37" width="12.8" height="16" fill="#2f8f46"><title>client RUNNING 1.08 ms</title></rect><rect x="220.6" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 28.8 µs</title></rect><rect x="221.0" y="37" width="0.5" height="16" fill="#e8a317"><title>client READY 39.1 µs</title></rect><rect x="221.4" y="37" width="7.8" height="16" fill="#2f8f46"><title>client RUNNING 659.4 µs</title></rect><rect x="229.2" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 49.6 µs</title></rect><rect x="229.9" y="37" width="0.6" height="16" fill="#2f8f46"><title>client RUNNING 49.4 µs</title></rect><rect x="230.5" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 25.2 µs</title></rect><rect x="231.0" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 26.3 µs</title></rect><rect x="231.5" y="37" width="0.3" height="16" fill="#a9b4c0"><title>client REPLY 22.3 µs</title></rect><rect x="231.8" y="37" width="11.5" height="16" fill="#2f8f46"><title>client RUNNING 976.7 µs</title></rect><rect x="243.4" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client REPLY 18.0 µs</title></rect><rect x="243.8" y="37" width="12.5" height="16" fill="#2f8f46"><title>client RUNNING 1.06 ms</title></rect><rect x="256.2" y="37" width="1.6" height="16" fill="#a9b4c0"><title>client REPLY 137.5 µs</title></rect><rect x="258.0" y="37" width="2.5" height="16" fill="#2f8f46"><title>client RUNNING 216.0 µs</title></rect><rect x="260.5" y="37" width="4.8" height="16" fill="#a9b4c0"><title>client REPLY 410.5 µs</title></rect><rect x="265.4" y="37" width="2.1" height="16" fill="#e8a317"><title>client READY 176.0 µs</title></rect><rect x="267.5" y="37" width="1.1" height="16" fill="#2f8f46"><title>client RUNNING 90.0 µs</title></rect><rect x="268.5" y="37" width="0.9" height="16" fill="#e8a317"><title>client READY 77.5 µs</title></rect><rect x="269.4" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 43.6 µs</title></rect><rect x="269.9" y="37" width="1.9" height="16" fill="#2f8f46"><title>client RUNNING 162.3 µs</title></rect><rect x="271.9" y="37" width="0.5" height="16" fill="#e8a317"><title>client READY 40.5 µs</title></rect><rect x="272.3" y="37" width="1.1" height="16" fill="#2f8f46"><title>client RUNNING 92.9 µs</title></rect><rect x="273.4" y="37" width="1.7" height="16" fill="#a9b4c0"><title>client REPLY 144.7 µs</title></rect><rect x="275.1" y="37" width="8.8" height="16" fill="#e8a317"><title>client READY 747.4 µs</title></rect><rect x="283.9" y="37" width="0.6" height="16" fill="#2f8f46"><title>client RUNNING 47.5 µs</title></rect><rect x="284.5" y="37" width="0.2" height="16" fill="#a9b4c0"><title>client JOIN 17.1 µs</title></rect><rect x="284.7" y="37" width="0.2" height="16" fill="#e8a317"><title>client READY 19.4 µs</title></rect><rect x="284.9" y="37" width="0.3" height="16" fill="#2f8f46"><title>client RUNNING 29.6 µs</title></rect><rect x="285.3" y="37" width="599.4" height="16" fill="#a9b4c0"><title>client JOIN 50.83 ms</title></rect><rect x="884.7" y="37" width="10.6" height="16" fill="#e8a317"><title>client READY 901.1 µs</title></rect><rect x="895.3" y="37" width="9.5" height="16" fill="#2f8f46"><title>client RUNNING 807.5 µs</title></rect><rect x="904.9" y="37" width="1.0" height="16" fill="#a9b4c0"><title>client REPLY 81.1 µs</title></rect><rect x="906.0" y="37" width="22.3" height="16" fill="#2f8f46"><title>client RUNNING 1.89 ms</title></rect><rect x="928.3" y="37" width="5.6" height="16" fill="#a9b4c0"><title>client REPLY 471.9 µs</title></rect><rect x="933.8" y="37" width="5.1" height="16" fill="#e8a317"><title>client READY 434.9 µs</title></rect><rect x="939.0" y="37" width="9.2" height="16" fill="#2f8f46"><title>client RUNNING 783.8 µs</title></rect><rect x="949.3" y="37" width="0.6" height="16" fill="#a9b4c0"><title>client REPLY 52.1 µs</title></rect><rect x="950.1" y="37" width="0.5" height="16" fill="#2f8f46"><title>client RUNNING 41.6 µs</title></rect><rect x="950.9" y="37" width="0.2" height="16" fill="#2f8f46"><title>client RUNNING 19.4 µs</title></rect><rect x="951.4" y="37" width="0.4" height="16" fill="#2f8f46"><title>client RUNNING 36.9 µs</title></rect><rect x="951.8" y="37" width="3.6" height="16" fill="#a9b4c0"><title>client REPLY 306.3 µs</title></rect><rect x="955.4" y="37" width="0.6" height="16" fill="#e8a317"><title>client READY 47.2 µs</title></rect><rect x="956.0" y="37" width="1.3" height="16" fill="#2f8f46"><title>client RUNNING 110.0 µs</title></rect><text x="132" y="73" class="lane">worker<title>worker</title></text><rect x="265.6" y="61" width="1.8" height="16" fill="#2f8f46"><title>worker RUNNING 155.3 µs</title></rect><rect x="267.4" y="61" width="7.1" height="16" fill="#a9b4c0"><title>worker SEM 598.4 µs</title></rect><rect x="274.5" y="61" width="10.9" height="16" fill="#e8a317"><title>worker READY 925.4 µs</title></rect><rect x="285.4" y="61" width="191.7" height="16" fill="#2f8f46"><title>worker RUNNING 16.25 ms</title></rect><rect x="477.1" y="61" width="3.7" height="16" fill="#e8a317"><title>worker READY 313.0 µs</title></rect><rect x="480.7" y="61" width="209.2" height="16" fill="#2f8f46"><title>worker RUNNING 17.74 ms</title></rect><rect x="689.9" y="61" width="0.5" height="16" fill="#e8a317"><title>worker READY 39.5 µs</title></rect><rect x="690.4" y="61" width="191.1" height="16" fill="#2f8f46"><title>worker RUNNING 16.21 ms</title></rect><rect x="881.5" y="61" width="1.4" height="16" fill="#a9b4c0"><title>worker REPLY 122.7 µs</title></rect><rect x="883.0" y="61" width="1.4" height="16" fill="#e8a317"><title>worker READY 122.4 µs</title></rect><rect x="884.4" y="61" width="0.3" height="16" fill="#2f8f46"><title>worker RUNNING 21.4 µs</title></rect><rect x="892.7" y="61" width="67.0" height="16" fill="#e8a317"><title>worker READY 5.68 ms</title></rect><rect x="959.6" y="61" width="0.4" height="16" fill="#2f8f46"><title>worker RUNNING 30.7 µs</title></rect><text x="132" y="97" class="lane">server<title>server</title></text><rect x="268.5" y="85" width="0.9" height="16" fill="#2f8f46"><title>server RUNNING 74.4 µs</title></rect><rect x="269.4" y="85" width="4.0" height="16" fill="#a9b4c0"><title>server RECEIVE 341.9 µs</title></rect><rect x="273.4" y="85" width="9.1" height="16" fill="#2f8f46"><title>server RUNNING 768.6 µs</title></rect><rect x="282.5" y="85" width="1.3" height="16" fill="#a9b4c0"><title>server REPLY 108.8 µs</title></rect><rect x="283.8" y="85" width="0.7" height="16" fill="#e8a317"><title>server READY 61.4 µs</title></rect><rect x="285.0" y="85" width="0.3" height="16" fill="#e8a317"><title>server READY 27.1 µs</title></rect><a href="#fixed-scheduling-978963-2-105859267840"><rect x="892.7" y="59" width="67.0" height="20" class="band"><title>#1 Excessive scheduling latency, 5.68 ms</title></rect></a><a href="#fixed-scheduling-978963-2-105722483540"><rect x="274.5" y="59" width="10.9" height="20" class="band"><title>#2 Excessive scheduling latency, 925.4 µs</title></rect></a><a href="#fixed-scheduling-978963-1-105857505368"><rect x="884.7" y="35" width="10.6" height="20" class="band"><title>#3 Excessive scheduling latency, 901.1 µs</title></rect></a><a href="#fixed-scheduling-978963-1-105722626058"><rect x="275.1" y="35" width="8.8" height="20" class="band"><title>#4 Excessive scheduling latency, 747.4 µs</title></rect></a><a href="#fixed-scheduling-978963-2-105719194416"><rect x="259.6" y="59" width="6.0" height="20" class="band"><title>#5 Excessive scheduling latency, 506.9 µs</title></rect></a><a href="#fixed-scheduling-978963-1-105868378778"><rect x="933.8" y="35" width="5.1" height="20" class="band"><title>#6 Excessive scheduling latency, 434.9 µs</title></rect></a><a href="#fixed-scheduling-978963-2-105767304820"><rect x="477.1" y="59" width="3.7" height="20" class="band"><title>#7 Excessive scheduling latency, 313.0 µs</title></rect></a><a href="#fixed-scheduling-978963-2-105859267840-ev0"><path class="ev" d="M889.2,55 h7 l-3.5,6 z M892.7,61 V77"><title>THREADY at 63.83 ms, finding #1</title></path></a><a href="#fixed-scheduling-978963-2-105859267840-ev1"><path class="ev" d="M956.1,55 h7 l-3.5,6 z M959.6,61 V77"><title>THRUNNING at 69.51 ms, finding #1</title></path></a><a href="#fixed-scheduling-978963-2-105722483540-ev0"><path class="ev" d="M271.0,55 h7 l-3.5,6 z M274.5,61 V77"><title>THREADY at 11.40 ms, finding #2</title></path></a><a href="#fixed-scheduling-978963-2-105722483540-ev1"><path class="ev" d="M281.9,55 h7 l-3.5,6 z M285.4,61 V77"><title>THRUNNING at 12.33 ms, finding #2</title></path></a><a href="#fixed-scheduling-978963-1-105857505368-ev0"><path class="ev" d="M881.2,31 h7 l-3.5,6 z M884.7,37 V53"><title>THREADY at 63.15 ms, finding #3</title></path></a><a href="#fixed-scheduling-978963-1-105857505368-ev1"><path class="ev" d="M891.8,31 h7 l-3.5,6 z M895.3,37 V53"><title>THRUNNING at 64.05 ms, finding #3</title></path></a><a href="#fixed-scheduling-978963-1-105722626058-ev0"><path class="ev" d="M271.6,31 h7 l-3.5,6 z M275.1,37 V53"><title>THREADY at 11.46 ms, finding #4</title></path></a><a href="#fixed-scheduling-978963-1-105722626058-ev1"><path class="ev" d="M280.4,31 h7 l-3.5,6 z M283.9,37 V53"><title>THRUNNING at 12.21 ms, finding #4</title></path></a><a href="#fixed-scheduling-978963-2-105719194416-ev0"><path class="ev" d="M256.1,55 h7 l-3.5,6 z M259.6,61 V77"><title>THREADY at 10.14 ms, finding #5</title></path></a><a href="#fixed-scheduling-978963-2-105719194416-ev1"><path class="ev" d="M262.1,55 h7 l-3.5,6 z M265.6,61 V77"><title>THRUNNING at 10.65 ms, finding #5</title></path></a><a href="#fixed-scheduling-978963-1-105868378778-ev0"><path class="ev" d="M930.3,31 h7 l-3.5,6 z M933.8,37 V53"><title>THREADY at 67.32 ms, finding #6</title></path></a><a href="#fixed-scheduling-978963-1-105868378778-ev1"><path class="ev" d="M935.5,31 h7 l-3.5,6 z M939.0,37 V53"><title>THRUNNING at 67.75 ms, finding #6</title></path></a><a href="#fixed-scheduling-978963-2-105767304820-ev0"><path class="ev" d="M473.6,55 h7 l-3.5,6 z M477.1,61 V77"><title>THREADY at 28.58 ms, finding #7</title></path></a><a href="#fixed-scheduling-978963-2-105767304820-ev1"><path class="ev" d="M477.2,55 h7 l-3.5,6 z M480.7,61 V77"><title>THRUNNING at 28.90 ms, finding #7</title></path></a></svg>
+  <p class="legend"><span style="background:#2f8f46"></span>running
+  <span style="background:#e8a317"></span>ready, waiting for the CPU
+  <span style="background:#a9b4c0"></span>blocked (hover for the state)
+  <span class="bandkey"></span>finding, click to open
+  <span class="evkey"></span>evidence event, click for its trace line</p>
+  <h3 class="list">Findings for slow_ipc, worst first</h3>
+<article class="finding critical" id="fixed-scheduling-978963-2-105859267840">
+  <header>
+    <span class="rank">#1</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">5.68 ms</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 63.83 ms to
+  69.51 ms</p>
+  <ul class="threads"><li><b>worker</b> (978963/2), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The worker thread, running at priority 10, was ready to execute for 5.68 ms but was preempted by higher-priority threads. The client thread, running at priority 20, consumed 3.69 ms of the CPU during this interval, preventing the worker from running. In QNX, a higher-priority thread retains the CPU until it blocks or yields, which caused this scheduling latency.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>client</td><td>priority 20, FIFO</td><td class="num">3.69 ms</td></tr><tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 25, RR</td><td class="num">1.04 ms</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 20, RR</td><td class="num">260.1 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">216.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>If the worker thread has a tighter deadline, lower the client thread&#x27;s priority below 10 using pthread_setschedparam. Alternatively, modify the client thread to block or yield periodically to allow the worker to execute.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-2-105859267840-ev0"><td class="num">63.83 ms</td><td>worker</td><td>THREADY</td><td><code>t:0x18a5b43d00 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-978963-2-105859267840-ev1"><td class="num">69.51 ms</td><td>worker</td><td>THRUNNING</td><td><code>t:0x18a6965548 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-978963-2-105722483540">
+  <header>
+    <span class="rank">#2</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">925.4 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 11.41 ms to
+  12.33 ms</p>
+  <ul class="threads"><li><b>worker</b> (978963/2), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The worker thread, running at priority 10, waited 925.4 µs before the scheduler dispatched it. During this time, the server thread ran for 701.3 µs at priority 20. QNX message passing causes the server to run at the priority of the message it received, which preempted the lower priority worker.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>server</td><td>priority 20, down from 25, FIFO</td><td class="num">701.3 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 20, RR</td><td class="num">117.7 µs</td></tr><tr><td>client</td><td>priority 20, FIFO</td><td class="num">77.1 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">29.4 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>Keep the work between MsgReceive() and MsgReply() short, or hand it to a worker thread.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-2-105722483540-ev0"><td class="num">11.40 ms</td><td>worker</td><td>THREADY</td><td><code>t:0x189d8d1354 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-978963-2-105722483540-ev1"><td class="num">12.33 ms</td><td>worker</td><td>THRUNNING</td><td><code>t:0x189db1ebce CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-978963-1-105857505368">
+  <header>
+    <span class="rank">#3</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">901.1 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 63.15 ms to
+  64.05 ms</p>
+  <ul class="threads"><li><b>client</b> (978963/1), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The client thread in process slow_ipc was ready to run for 901.1 microseconds before the QNX scheduler dispatched it. During this delay, the system thread clock (0) ran for 151.7 microseconds, but the trace does not attribute the remaining 693.5 microseconds to any specific running thread. Because the client uses the FIFO policy, it holds the CPU once running, but it must wait for higher priority threads to finish or block before it can start.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">151.7 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">55.9 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">693.5 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>Review the competing workload and thread priorities to identify what is occupying the CPU. Consider reducing CPU-intensive execution in other threads, introducing appropriate blocking operations, or splitting long-running work to allow the client thread to be scheduled more promptly.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-1-105857505368-ev0"><td class="num">63.15 ms</td><td>client</td><td>THREADY</td><td><code>t:0x18a5995858 CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1</code></td></tr><tr id="fixed-scheduling-978963-1-105857505368-ev1"><td class="num">64.05 ms</td><td>client</td><td>THRUNNING</td><td><code>t:0x18a5bd38e0 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding critical" id="fixed-scheduling-978963-1-105722626058">
+  <header>
+    <span class="rank">#4</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">critical</span>
+    <span class="duration">747.4 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 11.46 ms to
+  12.21 ms</p>
+  <ul class="threads"><li><b>client</b> (978963/1), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The client thread (priority 20) was ready to run for 747.4 µs before the scheduler dispatched it. During this wait, the server thread ran for 625.6 µs at priority 20, which is lower than its base priority of 25 because QNX runs a server at the priority of the message it last received. A system thread also ran for 117.7 µs during the delay.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>server</td><td>priority 20, down from 25, FIFO</td><td class="num">625.6 µs</td></tr><tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 20, RR</td><td class="num">117.7 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">4.1 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>Because the server&#x27;s priority is determined by the incoming message, changing the thread&#x27;s own priority will not resolve this wait. Keep the work between MsgReceive() and MsgReply() short, or move the processing to a separate worker thread.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-1-105722626058-ev0"><td class="num">11.46 ms</td><td>client</td><td>THREADY</td><td><code>t:0x189d8f400a CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1</code></td></tr><tr id="fixed-scheduling-978963-1-105722626058-ev1"><td class="num">12.21 ms</td><td>client</td><td>THRUNNING</td><td><code>t:0x189dad01a0 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-978963-2-105719194416">
+  <header>
+    <span class="rank">#5</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">506.9 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 10.14 ms to
+  10.65 ms</p>
+  <ul class="threads"><li><b>worker</b> (978963/2), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>The worker thread in process slow_ipc was ready to run for 506.9 microseconds before the scheduler dispatched it. During this delay, the system thread proc_pool_thread ran for 341.7 microseconds. Both threads operate at priority 10, but proc_pool_thread uses the Round Robin policy while worker uses FIFO, causing the system thread to consume CPU time before worker could execute.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>proc_pool_thread <span class="sys">system thread</span></td><td>priority 10, RR</td><td class="num">341.7 µs</td></tr><tr><td>client</td><td>priority 10, RR</td><td class="num">77.1 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">51.5 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">36.7 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Written by qwen/qwen3.8-27b from the rule-based explanation and the measured facts</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-2-105719194416-ev0"><td class="num">10.14 ms</td><td>worker</td><td>THREADY</td><td><code>t:0x189d5ae330 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-978963-2-105719194416-ev1"><td class="num">10.65 ms</td><td>worker</td><td>THRUNNING</td><td><code>t:0x189d6f11b4 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-978963-1-105868378778">
+  <header>
+    <span class="rank">#6</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">434.9 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 67.32 ms to
+  67.75 ms</p>
+  <ul class="threads"><li><b>client</b> (978963/1), delayed thread; priority 20, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>client (priority 20) was ready to run for 434.9 µs before the scheduler dispatched it. During that wait tid 1 of devc-ser8250 (priority 25) ran for 367.7 µs. That is a system thread outside slow_ipc.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>tid 1 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 25, RR</td><td class="num">367.7 µs</td></tr><tr><td>tid 2 of devc-ser8250 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">37.2 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">30.0 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-1-105868378778-ev0"><td class="num">67.32 ms</td><td>client</td><td>THREADY</td><td><code>t:0x18a63f429a CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1</code></td></tr><tr id="fixed-scheduling-978963-1-105868378778-ev1"><td class="num">67.75 ms</td><td>client</td><td>THRUNNING</td><td><code>t:0x18a6509340 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+<article class="finding high" id="fixed-scheduling-978963-2-105767304820">
+  <header>
+    <span class="rank">#7</span>
+    <h3>Excessive scheduling latency</h3>
+    <span class="badge">high</span>
+    <span class="duration">313.0 µs</span>
+  </header>
+  <p class="meta">scheduling latency, confidence medium,
+  from 28.58 ms to
+  28.90 ms</p>
+  <ul class="threads"><li><b>worker</b> (978963/2), delayed thread; priority 10, FIFO</li></ul>
+  <h4>What happened</h4>
+  <p>worker (priority 10) was ready to run for 313.0 µs before the scheduler dispatched it. During that wait clock (0) (priority 21) ran for 187.7 µs. That is a system thread outside slow_ipc.</p>
+  <h4>Who ran during this interval</h4>
+  <table class="cpu"><tr><th>Thread</th><th>Priority</th><th>Running time</th></tr>
+  <tr><td>clock (0) <span class="sys">system thread</span></td><td>priority 21, RR</td><td class="num">187.7 µs</td></tr><tr><td>clock_cpu_0 <span class="sys">system thread</span></td><td>priority 254, policy 8</td><td class="num">94.2 µs</td></tr><tr><td colspan="2">not attributed in the trace</td><td class="num">31.1 µs</td></tr></table>
+  <h4>Suggested fix</h4>
+  <p>The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.</p>
+  <p class="source">Template explanation</p>
+  <details>
+    <summary>Evidence: 2 trace events</summary>
+    <table class="evidence">
+      <tr><th>Time</th><th>Thread</th><th>Event</th><th>traceprinter line</th></tr><tr id="fixed-scheduling-978963-2-105767304820-ev0"><td class="num">28.58 ms</td><td>worker</td><td>THREADY</td><td><code>t:0x18a038fe74 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1</code></td></tr><tr id="fixed-scheduling-978963-2-105767304820-ev1"><td class="num">28.90 ms</td><td>worker</td><td>THRUNNING</td><td><code>t:0x18a04574b6 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1</code></td></tr>
+    </table>
+  </details>
+</article>
+  
+<details class="other">
+  <summary>100 findings outside
+  slow_ipc</summary>
+  <p>The detectors scan the whole system. These findings are in other processes
+  (kernel, drivers, services) or happened before slow_ipc started.
+  The longest ten:</p>
+  <table><tr><th>Type</th><th>Thread</th><th>Duration</th></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">92.81 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (966672/3)</td><td class="num">45.00 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">20.91 ms</td></tr><tr><td>scheduling latency</td><td>idle_cpu_0 (1/1)</td><td class="num">19.65 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (966672/3)</td><td class="num">15.67 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (966672/3)</td><td class="num">15.66 ms</td></tr><tr><td>scheduling latency</td><td>tid 1 of tracelogger (966672/1)</td><td class="num">6.45 ms</td></tr><tr><td>scheduling latency</td><td>tid 3 of tracelogger (966672/3)</td><td class="num">5.49 ms</td></tr><tr><td>scheduling latency</td><td>fsys_resmgr (65544/16)</td><td class="num">4.87 ms</td></tr><tr><td>scheduling latency</td><td>io-sock 163853 4 (274450/8)</td><td class="num">4.07 ms</td></tr></table>
+</details>
+</section>
+</main></body></html>

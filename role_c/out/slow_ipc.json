@@ -1,0 +1,1378 @@
+{
+  "buggy": {
+    "trace": "slow_ipc-buggy-1.txt",
+    "process": "slow_ipc",
+    "pids": [
+      708627
+    ],
+    "cpu_count": 1,
+    "event_count": 8086,
+    "warnings": [],
+    "inversion_checked": false,
+    "qnx_release": "8.0.0",
+    "duration_us": 65724.1,
+    "findings": [
+      {
+        "finding": {
+          "id": "slow-server-1",
+          "type": "slow_server_reply",
+          "severity": "critical",
+          "title": "Slow server response",
+          "description": "A client remained blocked for 50936.04 microseconds while waiting for a server reply. The observed server-side interval was 50869.50 microseconds.",
+          "threads": [
+            {
+              "pid": 708627,
+              "tid": 1,
+              "role": "client"
+            },
+            {
+              "pid": 708627,
+              "tid": 2,
+              "role": "server"
+            }
+          ],
+          "start_timestamp": 27089233.33295568,
+          "end_timestamp": 27140169.368531223,
+          "duration_us": 50936.0355755426,
+          "evidence": [
+            {
+              "event": "SND_MESSAGE",
+              "timestamp": 27089228.9049066,
+              "raw": "t:0x10750cfa12 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:708627"
+            },
+            {
+              "event": "REC_MESSAGE",
+              "timestamp": 27089236.08237788,
+              "raw": "t:0x10750d433a CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:708627"
+            },
+            {
+              "event": "MSG_REPLYV/15",
+              "timestamp": 27140105.580709804,
+              "raw": "t:0x107cf699b2 CPU:00 KER_CALL        :MSG_REPLYV/15\nrcvid:0x00000001\nsparts:1\nstatus:0x0000000000000000\nsmsg[0]:\"*\" (0x0000002a 0x00000000 0x00000000)"
+            },
+            {
+              "event": "THREPLY",
+              "timestamp": 27089233.33295568,
+              "raw": "t:0x10750d2734 CPU:00 THREAD          :THREPLY            pid:708627 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THREADY",
+              "timestamp": 27140169.368531223,
+              "raw": "t:0x107cf923da CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Move expensive processing out of the server's message-handling path into a worker thread. Reply to the client as soon as the required response is available.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "slow_server_reply",
+          "title": "Slow server response",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "A client remained blocked for 50936.04 microseconds while waiting for a server reply. The observed server-side interval was 50869.50 microseconds.",
+          "detector_fix": "Move expensive processing out of the server's message-handling path into a worker thread. Reply to the client as soon as the required response is available.",
+          "duration_us": 50936.0,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "client",
+              "pid": 708627,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            },
+            {
+              "role": "server",
+              "pid": 708627,
+              "tid": 2,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 708627,
+              "tid": 2,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 50346.3
+            },
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 241.7
+            },
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 194.1
+            }
+          ],
+          "unattributed_us": 49.3,
+          "evidence": [
+            {
+              "event": "SND_MESSAGE",
+              "offset_us": 10172.4,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "REC_MESSAGE",
+              "offset_us": 10179.6,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            },
+            {
+              "event": "MSG_REPLYV/15",
+              "offset_us": 61049.1,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            },
+            {
+              "event": "THREPLY",
+              "offset_us": 10176.8,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THREADY",
+              "offset_us": 61112.9,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            }
+          ],
+          "server_us": 50869.5
+        },
+        "explanation": "The client thread sent a message to the server thread and remained blocked for 50.94 ms while waiting for a response. The server thread, which was running at the client's priority of 20 due to the incoming message, spent 50.87 ms processing the request before sending its reply. This indicates the server performed significant work directly within its message handling loop rather than delegating it.",
+        "fix": "Move the expensive processing out of the server's message-handling path into a separate worker thread. Send the reply to the client as soon as the request is accepted or the required data is ready, keeping the time between MsgReceive() and MsgReply() short.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-708627-1-70816179162",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 708627 remained ready for 828.96 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 708627,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 27140169.368531223,
+          "end_timestamp": 27140998.328905478,
+          "duration_us": 828.9603742547333,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 27140169.368531223,
+              "raw": "t:0x107cf923da CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 27140998.328905478,
+              "raw": "t:0x107d1a2504 CPU:00 THREAD          :THRUNNING          pid:708627 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 1 in process 708627 remained ready for 828.96 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 829.0,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 708627,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 708627,
+              "tid": 2,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 662.6
+            },
+            {
+              "pid": 1,
+              "tid": 6,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 159.6
+            }
+          ],
+          "unattributed_us": 6.8,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 61112.9,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 61941.8,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            }
+          ]
+        },
+        "explanation": "The client thread at priority 20 waited 829.0 \u00b5s to run because the server thread was already using the CPU. The server ran for 662.6 \u00b5s at priority 20, which is lower than its base priority of 25 because QNX servers run at the priority of the message they are processing. Since both threads had the same priority, the FIFO policy allowed the server to keep the CPU until it blocked or yielded.",
+        "fix": "Reduce the time spent between MsgReceive() and MsgReply() in the server code. If the work is long, move it to a separate worker thread so the server can return its reply quickly.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-708627-2-70819026840",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 708627 remained ready for 738.69 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 708627,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 27141260.73584504,
+          "end_timestamp": 27141999.426717494,
+          "duration_us": 738.6908724531531,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 27141260.73584504,
+              "raw": "t:0x107d249798 CPU:00 THREAD          :THREADY            pid:708627 tid:2 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 27141999.426717494,
+              "raw": "t:0x107d4200b0 CPU:00 THREAD          :THRUNNING          pid:708627 tid:2 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 2 in process 708627 remained ready for 738.69 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 738.7,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "server",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 708627,
+              "tid": 2,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 708627,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 638.8
+            },
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 95.8
+            }
+          ],
+          "unattributed_us": 4.0,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 62204.3,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 62942.9,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            }
+          ]
+        },
+        "explanation": "The server thread in process slow_ipc was ready to run for 738.7 \u00b5s before the scheduler dispatched it. During this delay, the client thread ran for 638.8 \u00b5s. The server thread is running at priority 20, which is lower than its base priority of 25, because QNX servers run at the priority of the message they are currently processing.",
+        "fix": "Because the priority is determined by the incoming message, changing the thread's own priority will not resolve the wait. Keep the work performed between MsgReceive() and MsgReply() as short as possible, or move the heavy processing to a separate worker thread.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-708627-2-70796486208",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 708627 remained ready for 518.18 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 708627,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 27132622.08042204,
+          "end_timestamp": 27133140.261808753,
+          "duration_us": 518.1813867129385,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 27132622.08042204,
+              "raw": "t:0x107bcca640 CPU:00 THREAD          :THREADY            pid:708627 tid:2 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 27133140.261808753,
+              "raw": "t:0x107be147ce CPU:00 THREAD          :THRUNNING          pid:708627 tid:2 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 2 in process 708627 remained ready for 518.18 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 518.2,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "server",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 708627,
+              "tid": 2,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 163853,
+              "tid": 18,
+              "name": "pf purge",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 241.7
+            },
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 194.1
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 64.8
+            }
+          ],
+          "unattributed_us": 17.7,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 53565.6,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 54083.8,
+              "pid": 708627,
+              "tid": 2,
+              "thread": "server"
+            }
+          ]
+        },
+        "explanation": "The server thread in process slow_ipc was ready to run for 518.2 \u00b5s before the scheduler dispatched it. During this interval, the system thread pf purge ran for 241.7 \u00b5s at priority 21, which is higher than the server's current priority of 20. The server's priority was 20 because it was executing a message handler, which is standard QNX behavior for server threads.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-708627-1-70823811258",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 708627 remained ready for 329.97 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 708627,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 27143094.35517309,
+          "end_timestamp": 27143424.321862318,
+          "duration_us": 329.96668922901154,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 27143094.35517309,
+              "raw": "t:0x107d6d98ba CPU:00 THREAD          :THREADY            pid:708627 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 27143424.321862318,
+              "raw": "t:0x107d7abbe8 CPU:00 THREAD          :THRUNNING          pid:708627 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 708627 remained ready for 329.97 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 330.0,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 708627,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 25,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 265.9
+            },
+            {
+              "pid": 49157,
+              "tid": 2,
+              "name": "tid 2 of devc-ser8250",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 23.9
+            }
+          ],
+          "unattributed_us": 40.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 64037.9,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 64367.8,
+              "pid": 708627,
+              "tid": 1,
+              "thread": "client"
+            }
+          ]
+        },
+        "explanation": "The client thread in process slow_ipc was ready to run for 330.0 microseconds before the scheduler dispatched it. During this delay, the system thread tid 1 of devc-ser8250, which runs at a higher priority of 25, occupied the CPU for 265.9 microseconds. Because the client thread has a lower priority of 20, it had to wait for the higher-priority system thread to finish its time slice or block.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      }
+    ],
+    "other_findings": 111
+  },
+  "fixed": {
+    "trace": "slow_ipc-fixed-1.txt",
+    "process": "slow_ipc",
+    "pids": [
+      978963
+    ],
+    "cpu_count": 1,
+    "event_count": 8075,
+    "warnings": [],
+    "inversion_checked": false,
+    "qnx_release": "8.0.0",
+    "duration_us": 69536.8,
+    "findings": [
+      {
+        "finding": {
+          "id": "scheduling-978963-2-105859267840",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 978963 remained ready for 5678.72 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40570368.13344462,
+          "end_timestamp": 40576046.856126815,
+          "duration_us": 5678.722682192922,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40570368.13344462,
+              "raw": "t:0x18a5b43d00 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40576046.856126815,
+              "raw": "t:0x18a6965548 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 2 in process 978963 remained ready for 5678.72 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 5678.7,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "worker",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 2,
+              "name": "worker",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 3689.8
+            },
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 25,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 1042.4
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 260.1
+            }
+          ],
+          "unattributed_us": 216.7,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 63827.4,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 69506.1,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            }
+          ]
+        },
+        "explanation": "The worker thread, running at priority 10, was ready to execute for 5.68 ms but was preempted by higher-priority threads. The client thread, running at priority 20, consumed 3.69 ms of the CPU during this interval, preventing the worker from running. In QNX, a higher-priority thread retains the CPU until it blocks or yields, which caused this scheduling latency.",
+        "fix": "If the worker thread has a tighter deadline, lower the client thread's priority below 10 using pthread_setschedparam. Alternatively, modify the client thread to block or yield periodically to allow the worker to execute.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-2-105722483540",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 978963 remained ready for 925.43 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40517945.80407179,
+          "end_timestamp": 40518871.23873533,
+          "duration_us": 925.434663541615,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40517945.80407179,
+              "raw": "t:0x189d8d1354 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40518871.23873533,
+              "raw": "t:0x189db1ebce CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 2 in process 978963 remained ready for 925.43 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 925.4,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "worker",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 2,
+              "name": "worker",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 978963,
+              "tid": 3,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 701.3
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 117.7
+            },
+            {
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 77.1
+            }
+          ],
+          "unattributed_us": 29.4,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 11405.0,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 12330.5,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            }
+          ]
+        },
+        "explanation": "The worker thread, running at priority 10, waited 925.4 \u00b5s before the scheduler dispatched it. During this time, the server thread ran for 701.3 \u00b5s at priority 20. QNX message passing causes the server to run at the priority of the message it received, which preempted the lower priority worker.",
+        "fix": "Keep the work between MsgReceive() and MsgReply() short, or hand it to a worker thread.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-1-105857505368",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 978963 remained ready for 901.11 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40569692.6693183,
+          "end_timestamp": 40570593.77768903,
+          "duration_us": 901.1083707287908,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40569692.6693183,
+              "raw": "t:0x18a5995858 CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40570593.77768903,
+              "raw": "t:0x18a5bd38e0 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 1 in process 978963 remained ready for 901.11 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 901.1,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 151.7
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 55.9
+            }
+          ],
+          "unattributed_us": 693.5,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 63151.9,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 64053.0,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            }
+          ]
+        },
+        "explanation": "The client thread in process slow_ipc was ready to run for 901.1 microseconds before the QNX scheduler dispatched it. During this delay, the system thread clock (0) ran for 151.7 microseconds, but the trace does not attribute the remaining 693.5 microseconds to any specific running thread. Because the client uses the FIFO policy, it holds the CPU once running, but it must wait for higher priority threads to finish or block before it can start.",
+        "fix": "Review the competing workload and thread priorities to identify what is occupying the CPU. Consider reducing CPU-intensive execution in other threads, introducing appropriate blocking operations, or splitting long-running work to allow the client thread to be scheduled more promptly.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-1-105722626058",
+          "type": "scheduling_latency",
+          "severity": "critical",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 978963 remained ready for 747.37 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40518000.42383106,
+          "end_timestamp": 40518747.79680701,
+          "duration_us": 747.3729759529233,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40518000.42383106,
+              "raw": "t:0x189d8f400a CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40518747.79680701,
+              "raw": "t:0x189dad01a0 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "critical",
+          "confidence": "medium",
+          "description": "Thread 1 in process 978963 remained ready for 747.37 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 747.4,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 978963,
+              "tid": 3,
+              "name": "server",
+              "priority": 20,
+              "base_priority": 25,
+              "priority_cause": "message",
+              "policy": "FIFO",
+              "in_program": true,
+              "running_us": 625.6
+            },
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 20,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 117.7
+            }
+          ],
+          "unattributed_us": 4.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 11459.6,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 12207.0,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            }
+          ]
+        },
+        "explanation": "The client thread (priority 20) was ready to run for 747.4 \u00b5s before the scheduler dispatched it. During this wait, the server thread ran for 625.6 \u00b5s at priority 20, which is lower than its base priority of 25 because QNX runs a server at the priority of the message it last received. A system thread also ran for 117.7 \u00b5s during the delay.",
+        "fix": "Because the server's priority is determined by the incoming message, changing the thread's own priority will not resolve this wait. Keep the work between MsgReceive() and MsgReply() short, or move the processing to a separate worker thread.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-2-105719194416",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 978963 remained ready for 506.89 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40516685.25339692,
+          "end_timestamp": 40517192.14812573,
+          "duration_us": 506.8947288095951,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40516685.25339692,
+              "raw": "t:0x189d5ae330 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40517192.14812573,
+              "raw": "t:0x189d6f11b4 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 2 in process 978963 remained ready for 506.89 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 506.9,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "worker",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 2,
+              "name": "worker",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 1,
+              "tid": 9,
+              "name": "proc_pool_thread",
+              "priority": 10,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 341.7
+            },
+            {
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": true,
+              "running_us": 77.1
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 51.5
+            }
+          ],
+          "unattributed_us": 36.7,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 10144.5,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 10651.4,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            }
+          ]
+        },
+        "explanation": "The worker thread in process slow_ipc was ready to run for 506.9 microseconds before the scheduler dispatched it. During this delay, the system thread proc_pool_thread ran for 341.7 microseconds. Both threads operate at priority 10, but proc_pool_thread uses the Round Robin policy while worker uses FIFO, causing the system thread to consume CPU time before worker could execute.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "qwen/qwen3.8-27b",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-1-105868378778",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 1 in process 978963 remained ready for 434.89 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 1,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40573859.883541174,
+          "end_timestamp": 40574294.7774408,
+          "duration_us": 434.8938996270299,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40573859.883541174,
+              "raw": "t:0x18a63f429a CPU:00 THREAD          :THREADY            pid:978963 tid:1 priority:20 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40574294.7774408,
+              "raw": "t:0x18a6509340 CPU:00 THREAD          :THRUNNING          pid:978963 tid:1 priority:20 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 1 in process 978963 remained ready for 434.89 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 434.9,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "client",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 1,
+              "name": "client",
+              "priority": 20,
+              "base_priority": 20,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 49157,
+              "tid": 1,
+              "name": "tid 1 of devc-ser8250",
+              "priority": 25,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 367.7
+            },
+            {
+              "pid": 49157,
+              "tid": 2,
+              "name": "tid 2 of devc-ser8250",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 37.2
+            }
+          ],
+          "unattributed_us": 30.0,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 67319.1,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 67754.0,
+              "pid": 978963,
+              "tid": 1,
+              "thread": "client"
+            }
+          ]
+        },
+        "explanation": "client (priority 20) was ready to run for 434.9 \u00b5s before the scheduler dispatched it. During that wait tid 1 of devc-ser8250 (priority 25) ran for 367.7 \u00b5s. That is a system thread outside slow_ipc.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      },
+      {
+        "finding": {
+          "id": "scheduling-978963-2-105767304820",
+          "type": "scheduling_latency",
+          "severity": "high",
+          "title": "Excessive scheduling latency",
+          "description": "Thread 2 in process 978963 remained ready for 313.00 microseconds before execution.",
+          "threads": [
+            {
+              "pid": 978963,
+              "tid": 2,
+              "role": "delayed thread"
+            }
+          ],
+          "start_timestamp": 40535123.4765318,
+          "end_timestamp": 40535436.47759211,
+          "duration_us": 313.0010603070259,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "timestamp": 40535123.4765318,
+              "raw": "t:0x18a038fe74 CPU:00 THREAD          :THREADY            pid:978963 tid:2 priority:10 policy:1"
+            },
+            {
+              "event": "THRUNNING",
+              "timestamp": 40535436.47759211,
+              "raw": "t:0x18a04574b6 CPU:00 THREAD          :THRUNNING          pid:978963 tid:2 priority:10 policy:1"
+            }
+          ],
+          "suggested_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "confidence": "medium"
+        },
+        "facts": {
+          "type": "scheduling_latency",
+          "title": "Excessive scheduling latency",
+          "severity": "high",
+          "confidence": "medium",
+          "description": "Thread 2 in process 978963 remained ready for 313.00 microseconds before execution.",
+          "detector_fix": "Review the competing workload and thread priorities. Consider reducing CPU-intensive execution, introducing appropriate blocking operations, or splitting long-running work.",
+          "duration_us": 313.0,
+          "process": "slow_ipc",
+          "cpu_count": 1,
+          "subject": "worker",
+          "threads": [
+            {
+              "role": "delayed thread",
+              "pid": 978963,
+              "tid": 2,
+              "name": "worker",
+              "priority": 10,
+              "base_priority": 10,
+              "priority_cause": null,
+              "policy": "FIFO",
+              "in_program": true
+            }
+          ],
+          "cpu_share": [
+            {
+              "pid": 163853,
+              "tid": 14,
+              "name": "clock (0)",
+              "priority": 21,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "RR",
+              "in_program": false,
+              "running_us": 187.7
+            },
+            {
+              "pid": 1,
+              "tid": 3,
+              "name": "clock_cpu_0",
+              "priority": 254,
+              "base_priority": null,
+              "priority_cause": null,
+              "policy": "policy 8",
+              "in_program": false,
+              "running_us": 94.2
+            }
+          ],
+          "unattributed_us": 31.1,
+          "evidence": [
+            {
+              "event": "THREADY",
+              "offset_us": 28582.7,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            },
+            {
+              "event": "THRUNNING",
+              "offset_us": 28895.7,
+              "pid": 978963,
+              "tid": 2,
+              "thread": "worker"
+            }
+          ]
+        },
+        "explanation": "worker (priority 10) was ready to run for 313.0 \u00b5s before the scheduler dispatched it. During that wait clock (0) (priority 21) ran for 187.7 \u00b5s. That is a system thread outside slow_ipc.",
+        "fix": "The program is not the likely cause of this wait. If the delay matters, check that driver or service and its priority.",
+        "source": "template",
+        "note": null
+      }
+    ],
+    "other_findings": 100
+  }
+}
